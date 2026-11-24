@@ -62,6 +62,7 @@ final class CheckSet
             new DevOnlyPackagesCheck(),
             new ComposerConfigCheck(),
             new ComposerCooldownCheck(policy: $resolved->policy),
+            new DeprecationCheck(policy: $resolved->policy),
             new LockCommittedCheck(),
             new LockTrackedCheck(),
             new NpmLockCommittedCheck(),
