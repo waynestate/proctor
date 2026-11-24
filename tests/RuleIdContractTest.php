@@ -50,6 +50,7 @@ final class RuleIdContractTest extends ProctorTestCase
         'proctor/dev-only-packages',
         'proctor/composer-config',
         'proctor/composer-cooldown',
+        'proctor/deprecations',
         'proctor/portability',
         'proctor/mysql56',
         'proctor/ci-pipelines',
@@ -143,6 +144,8 @@ final class RuleIdContractTest extends ProctorTestCase
         'proctor/composer-cooldown/missing',
         'proctor/composer-cooldown/not-blocking',
         'proctor/composer-cooldown/too-short',
+        // deprecations
+        'proctor/deprecations/deprecated-api',
         // portability
         'proctor/portability/host-path',
         'proctor/portability/proxy-address',

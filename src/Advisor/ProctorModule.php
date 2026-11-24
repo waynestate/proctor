@@ -118,6 +118,7 @@ final class ProctorModule implements Module
         'dev-only-packages' => 'check-composer',
         'composer-config' => 'check-composer',
         'composer-cooldown' => 'check-composer',
+        'deprecations' => 'check-composer',
         'lock-committed' => 'check-composer',
         'lock-tracked' => 'check-composer',
         'npm-lock-committed' => 'check-composer',
