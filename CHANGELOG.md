@@ -1,6 +1,11 @@
 # Changelog
 
 ## 1.0.0 (2026-11-29)
+## Unreleased
+
+- Added: the `deprecations` check warns while composer.lock still holds a package the CREED policy's `deprecations` list has announced as deprecated (D-174): one warning per affected entry (`proctor/deprecations/deprecated-api`) naming the package, the locked version, the deprecated API, the announcement, and where to move to. Warning only, never a fail, not in the deploy gate.
+
+## 1.0.0 (2026-11-24)
 
 - 1.0.0: the first stable release. The questions only an outside owner can answer are in OPEN_QUESTIONS.md under "Known open at 1.0", each with the default PROCTOR ships; none gates 1.0.
 - Docs: public text no longer states the exact patch version of Citadel's shared MySQL server.

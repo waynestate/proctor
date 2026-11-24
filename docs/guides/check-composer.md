@@ -5,7 +5,7 @@ description: The checks that read composer.json and composer.lock, from unbounde
 
 # Composer checks
 
-This page covers the ten PROCTOR checks that read composer.json and composer.lock: unbounded constraints, development-only packages in require, unsafe composer settings, the release cooldown, the committed lock, the tracked lock, the committed npm lock, audit results, the Composer version on PATH, and credentials in repository URLs. Run `vendor/bin/proctor check` against the app path, then fix the finding the report names. The proctor checks the pens before it checks the answers.
+This page covers the eleven PROCTOR checks that read composer.json and composer.lock: unbounded constraints, development-only packages in require, unsafe composer settings, the release cooldown, deprecated stack packages, the committed lock, the tracked lock, the committed npm lock, audit results, the Composer version on PATH, and credentials in repository URLs. Run `vendor/bin/proctor check` against the app path, then fix the finding the report names. The proctor checks the pens before it checks the answers.
 
 ## unbounded-constraints
 
@@ -97,6 +97,15 @@ Warning only, never a fail, so an app that passes today keeps passing. Fix by ad
 | `composer-cooldown` | `proctor/composer-cooldown/missing` |
 | `composer-cooldown` | `proctor/composer-cooldown/not-blocking` |
 | `composer-cooldown` | `proctor/composer-cooldown/too-short` |
+
+## deprecations
+
+`deprecations` reads the `packages` and `packages-dev` of composer.lock and matches them, case-insensitively by name, against the deprecation announcements the CREED policy lists in its `deprecations` block (D-174). For every entry whose locked version is at or above `announced_in` and, when the entry carries `removed_in`, still below it, it warns (`proctor/deprecations/deprecated-api`) with a message that names the package, the locked version, the deprecated API, the release and date that announced it, the earliest date the API may be removed, and where to move to; a package locked only in `packages-dev` carries a `(dev dependency)` note. A leading `v` on the locked version is stripped before the comparison, and a version that does not start with a digit (a branch alias such as `dev-main`) is not compared. Without a composer.lock it passes: `no composer.lock, so no deprecated packages to find`. With a policy that lists no deprecations it passes: `the CREED policy lists no deprecations`. With a lock that holds no affected package it passes: `composer.lock holds no package with an open deprecation`. Warning only, never a fail, so an app that passes today keeps passing while the owner sees the deprecated package.
+
+| Check | Rule id |
+| --- | --- |
+| `deprecations` | `proctor/deprecations` |
+| `deprecations` | `proctor/deprecations/deprecated-api` |
 
 ## lock-committed
 
