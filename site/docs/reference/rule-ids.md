@@ -72,6 +72,8 @@ Every finding carries a stable, namespaced rule id: `proctor/<check-id>` for a c
 | `composer-cooldown` | `proctor/composer-cooldown/missing` |
 | `composer-cooldown` | `proctor/composer-cooldown/not-blocking` |
 | `composer-cooldown` | `proctor/composer-cooldown/too-short` |
+| `deprecations` | `proctor/deprecations` |
+| `deprecations` | `proctor/deprecations/deprecated-api` |
 | `portability` | `proctor/portability` |
 | `portability` | `proctor/portability/host-path` |
 | `portability` | `proctor/portability/proxy-address` |

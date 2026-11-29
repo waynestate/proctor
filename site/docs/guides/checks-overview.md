@@ -10,11 +10,11 @@ generator: Squire agent-ready
 
 This page lists every check PROCTOR runs in a single `vendor/bin/proctor check` run, and how each one reports. The proctor asks the same questions in the same order on every run; only the hall changes.
 
-Fifty-two checks in all. Eight of them also run at the door, in `proctor gate`: `php-floor`, `unpatched`, `laravel-eol`, `laravel-php`, `lock-committed`, `composer-audit`, `overrides` and `policy-age` (see [Deploy gate](https://proctor.apps.wayne.edu/docs/guides/deploy-gate.html)). The newest are `npm-lock-committed` and `image-php` (1.0.0).
+Fifty-three checks in all. Eight of them also run at the door, in `proctor gate`: `php-floor`, `unpatched`, `laravel-eol`, `laravel-php`, `lock-committed`, `composer-audit`, `overrides` and `policy-age` (see [Deploy gate](https://proctor.apps.wayne.edu/docs/guides/deploy-gate.html)). The newest are `npm-lock-committed` and `image-php` (1.0.0).
 
 ![Nine real lines from PROCTOR's text report, one per check shown: FAIL php-floor, WARN unpatched, FAIL unbounded-constraints, PASS lock-committed, WARN portability, WARN mysql56, WARN ci-pipelines, PASS composer-audit, FAIL overrides. Each line is written in words; color only repeats what the word says.](https://proctor.apps.wayne.edu/docs/readme/report.svg)
 
-*Nine of the fifty-two checks shown, asked in this order on every run; `policy-age` stays silent while the policy is fresh. The lines are real output from the test fixtures.*
+*Nine of the fifty-three checks shown, asked in this order on every run; `policy-age` stays silent while the policy is fresh. The lines are real output from the test fixtures.*
 
 ## How a check reports [#](https://proctor.apps.wayne.edu/docs/guides/checks-overview.html#how-a-check-reports)
 
@@ -24,12 +24,13 @@ Every finding also carries a stable, namespaced rule id: `proctor/<check-id>` fo
 
 ## Composer [#](https://proctor.apps.wayne.edu/docs/guides/checks-overview.html#composer)
 
-The ten checks that read composer.json and composer.lock. Details and fixes: [Composer checks](https://proctor.apps.wayne.edu/docs/guides/check-composer.html).
+The eleven checks that read composer.json and composer.lock. Details and fixes: [Composer checks](https://proctor.apps.wayne.edu/docs/guides/check-composer.html).
 
 - `unbounded-constraints`: fails for every runtime constraint that is `*`, names a `dev-` branch, carries `@dev`, has a lower bound with no upper bound, or matches the policy's `banned_constraints`; warns on `path` and `vcs` repositories, on a `minimum-stability` below stable, and on a repository URL that is plain http. `require-dev`, `php`, `ext-*` and `lib-*` are not checked.
 - `dev-only-packages`: fails when Laravel Boost or Debugbar is in `require`, because they install in production and expose app internals; warns when Telescope is in `require` (keep it there only if the app registers it for local use) and when a test tool (phpunit, Pest, Mockery, Sail, Pail, Collision) is in `require`. It reads only `require`, never `require-dev`.
 - `composer-config`: warns when composer.json opens a door Composer closes by default: `allow-plugins` set to `true`, `secure-http` set to `false`, `lock` set to `false`, `audit.block-insecure` set to `false`, `config.policy` set to `false`, `policy.malware` set to `false` or `policy.advisories` set to `false`; notes when `require.php` is set without `config.platform.php`. Warning and info only, never a fail.
 - `composer-cooldown`: warns when composer.json sets no Composer release cooldown (`config.policy.cooldown.period`), so Composer installs a newly published version the moment it is released, before any bug report or rollback has had time to land (CREED practice 40); also warns when a period is set but `block` is false, which turns the cooldown off again. Warning only, never a fail.
+- `deprecations`: warns when composer.lock still holds a package the CREED policy's `deprecations` list has announced as deprecated (D-174): one warning per entry whose locked version is at or above `announced_in` and, when the entry carries `removed_in`, still below it (`proctor/deprecations/deprecated-api`), naming the package, the locked version, the deprecated API, the announcement, and where to move to; a package locked only in `packages-dev` carries a `(dev dependency)` note. Warning only, never a fail.
 - `lock-committed`: fails when composer.lock is missing from the app path. When the lock is present and its `content-hash` is a real 32-hex hash, it warns (`proctor/lock-committed/out-of-sync`) when the hash no longer matches composer.json, so a stale lock that still installs is visible instead of silent; the warning never changes the exit code.
 - `lock-tracked`: asks git whether composer.lock is tracked and warns (`proctor/lock-tracked`) when the lock is on disk but untracked, because CI's own install writes a lock that was never committed; passes when git lists the lock, and says nothing when the lock is missing, when the app path is not inside a git repository, or when git cannot be run.
 - `npm-lock-committed`: warns, never fails, when package.json declares dependencies but package-lock.json is missing or is not valid JSON (`proctor/npm-lock-committed`), because `npm ci` installs from the lock and stops without one; passes when the lock is present and parses. It says nothing when package.json is absent or unparseable, or declares no dependencies.
