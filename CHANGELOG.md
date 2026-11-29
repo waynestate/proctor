@@ -1,10 +1,6 @@
 # Changelog
 
-## Unreleased
-
-- Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR on itself, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y) runs nightly, on tags and on manual runs, and the phar release job is never cancelled. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
-
-## 1.0.0 (2026-11-24)
+## 1.0.0 (2026-11-29)
 
 - 1.0.0: the first stable release. The questions only an outside owner can answer are in OPEN_QUESTIONS.md under "Known open at 1.0", each with the default PROCTOR ships; none gates 1.0.
 - Docs: public text no longer states the exact patch version of Citadel's shared MySQL server.
@@ -13,6 +9,8 @@
 - Changed: `deploy/`, the layer that serves the front page, requires PROCTOR `^0.18` (was `^0.16`, which does not allow 0.18), so the site's own deploy gate runs the current checks.
 - Tests: the suite's fake-composer stub gets its own directory per test and fails loudly when the stub is missing, so an intermittent red in `CheckCommandTest` names its cause next time.
 - Playwright pinned to 1.65.0 to match the image.
+- Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR on itself, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y) runs nightly, on tags and on manual runs, and the phar release job is never cancelled. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
+- Changed: the generated CREED reader copy in `src/Creed/` is re-exported from CREED 224f91e (policy refreshed from upstream sources; D-174 deprecations included).
 
 ## 0.18.0 (2026-11-22)
 
