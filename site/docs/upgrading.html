@@ -43,13 +43,14 @@
       <article class="docs-article"><h1 id="upgrading"><span class="docs-heading-tail"><span>Upgrading</span><a class="docs-heading-link" aria-label="Link to this section" href="#upgrading">#</a></span></h1>
 <p>PROCTOR is the invigilator, so upgrading it is a seat change, not a new exam: same hall, fresher pen. This page tells you how to move an app from one PROCTOR release to the next and which changes affect your runs. Start with the release that has a break, then work down to the additive ones.</p>
 <h2 id="1-0-0"><span class="docs-heading-tail"><span>1.0.0</span><a class="docs-heading-link" aria-label="Link to this section" href="#1-0-0">#</a></span></h2>
-<p>Released 2026-11-24. The first stable release, and a major version: under 0.x, <code>^0.18</code> does not pick it up, so change the constraint to <code>^1.0</code>, then run <code>composer update waynestate/proctor</code>. From here on <code>^1.0</code> picks up every 1.x release. An install on 0.x says so in its update notice, which links to this page because the major changed. Two new checks can report on apps that passed before; both warn and never fail.</p>
+<p>Released 2026-11-29. The first stable release, and a major version: under 0.x, <code>^0.18</code> does not pick it up, so change the constraint to <code>^1.0</code>, then run <code>composer update waynestate/proctor</code>. From here on <code>^1.0</code> picks up every 1.x release. An install on 0.x says so in its update notice, which links to this page because the major changed. Three new checks can report on apps that passed before; all three warn and never fail.</p>
 <h3 id="breaking"><span class="docs-heading-tail"><span>Breaking</span><a class="docs-heading-link" aria-label="Link to this section" href="#breaking">#</a></span></h3>
 <ul>
-<li>None. No existing rule changed its verdict. <code>image-php</code> and <code>npm-lock-committed</code> warn and never fail a run, and neither is in the deploy gate.</li>
+<li>None. No existing rule changed its verdict. <code>deprecations</code>, <code>image-php</code> and <code>npm-lock-committed</code> warn and never fail a run, and none is in the deploy gate.</li>
 </ul>
 <h3 id="changed"><span class="docs-heading-tail"><span>Changed</span><a class="docs-heading-link" aria-label="Link to this section" href="#changed">#</a></span></h3>
 <ul>
+<li><code>deprecations</code> warns (<code>proctor/deprecations/deprecated-api</code>) when composer.lock still holds a package the CREED policy's <code>deprecations</code> list has announced as deprecated (D-174), naming the package, the locked version, the deprecated API, the announcement, and where to move to.</li>
 <li><code>image-php</code> warns when the PHP line named by the deploy image tag in parity.json (<code>citadel/php-apache:&lt;X.Y&gt;r&lt;n&gt;</code>) is security-only, end of life, or not listed in the policy.</li>
 <li><code>npm-lock-committed</code> warns when package.json declares dependencies and package-lock.json is missing or not valid JSON.</li>
 <li>The questions only an outside owner can answer are listed in OPEN_QUESTIONS.md, each with the default PROCTOR ships.</li>
@@ -61,7 +62,7 @@
 <h3 id="steps"><span class="docs-heading-tail"><span>Steps</span><a class="docs-heading-link" aria-label="Link to this section" href="#steps">#</a></span></h3>
 <ol>
 <li>Change the constraint in <code>composer.json</code> to <code>&quot;waynestate/proctor&quot;: &quot;^1.0&quot;</code> and run <code>composer update waynestate/proctor</code>.</li>
-<li>Fix any new finding: move parity.json's <code>image</code> to a supported PHP line, commit package-lock.json, or write a note from home (an override) for a deliberate exception.</li>
+<li>Fix any new finding: move off a deprecated package API, move parity.json's <code>image</code> to a supported PHP line, commit package-lock.json, or write a note from home (an override) for a deliberate exception.</li>
 </ol>
 <h3 id="how-to-verify">How to <span class="docs-heading-tail"><span>verify</span><a class="docs-heading-link" aria-label="Link to this section" href="#how-to-verify">#</a></span></h3>
 <ul>

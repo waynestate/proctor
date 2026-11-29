@@ -11,6 +11,7 @@
 - Tests: the suite's fake-composer stub gets its own directory per test and fails loudly when the stub is missing, so an intermittent red in `CheckCommandTest` names its cause next time.
 - Playwright pinned to 1.65.0 to match the image.
 - Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR on itself, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y) runs nightly, on tags and on manual runs, and the phar release job is never cancelled. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
+- Site: the whole paper asks fifty-three questions, and its New tag marks `deprecations`, `npm-lock-committed` and `image-php`, new in 1.0.0 (was `app-env` and `fake-driver`, new in 0.18.0).
 - Changed: the generated CREED reader copy in `src/Creed/` is re-exported from CREED 224f91e (policy refreshed from upstream sources; D-174 deprecations included).
 
 ## 0.18.0 (2026-11-22)
