@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Changed: CI pins Preflight 0.13.1 (components and the a11y checker copy). The a11y component's image default moves to Playwright v1.65.1-noble and its @axe-core/playwright default to 4.14.1, so the local a11y scripts and tools/a11y follow; the vendored checker is byte for byte the 0.13.0 one.
+- Docs: the CI checks guide's example and the MAINTAINING GitLab line pin Preflight 0.13.1, the release this repo's pipeline runs, and the README's a11y gate line names axe-core 4.14.1.
+
 ## 1.0.0 (2026-11-29)
 
 - Added: the `deprecations` check warns while composer.lock still holds a package the CREED policy's `deprecations` list has announced as deprecated (D-174): one warning per affected entry (`proctor/deprecations/deprecated-api`) naming the package, the locked version, the deprecated API, the announcement, and where to move to. Warning only, never a fail, not in the deploy gate.
