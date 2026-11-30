@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "refreshed_on": "2026-11-29",
+    "refreshed_on": "2026-11-30",
     "components": {
         "php": {
             "versions": {
@@ -147,9 +147,9 @@
         "slim": {
             "versions": {
                 "4": {
+                    "latest_patch": "4.16.0",
+                    "latest_patch_checked": "2026-11-30",
                     "current": true,
-                    "latest_patch": "4.15.3",
-                    "latest_patch_checked": "2026-11-19",
                     "requires": {
                         "php": {
                             "min": "7.4",
