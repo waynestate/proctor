@@ -1,7 +1,7 @@
 {
     "schema_version": 1,
     "source": "creed",
-    "creed_version": "0.1.12-91-ga365361",
+    "creed_version": "0.1.12-113-gac920a6",
     "namespace": "Waynestate\\Proctor\\Creed",
     "files": {
         "Policy.php": {
@@ -11,7 +11,7 @@
             "sha256": "40d908d348ce312584e299702cc62fb59e042b6893d9b364df2fbc6529408893"
         },
         "policy.json": {
-            "sha256": "f2a97e441d0b93d58ed020352142f841204df5486c52b98d5877fe292787677b"
+            "sha256": "5d7eb54f04662720db8fda5584a1f9056584291061e3e7b65396c16d17974361"
         }
     }
 }

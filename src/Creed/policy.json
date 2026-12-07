@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "refreshed_on": "2026-11-30",
+    "refreshed_on": "2026-12-07",
     "components": {
         "php": {
             "versions": {
@@ -90,8 +90,8 @@
                 "12": {
                     "active_until": "2026-08-13",
                     "security_until": "2027-02-24",
-                    "latest_patch": "12.74.0",
-                    "latest_patch_checked": "2026-11-29",
+                    "latest_patch": "12.75.0",
+                    "latest_patch_checked": "2026-12-07",
                     "requires": {
                         "php": {
                             "min": "8.2",
@@ -104,8 +104,8 @@
                 "13": {
                     "active_until": "2027-09-30",
                     "security_until": "2028-03-17",
-                    "latest_patch": "13.44.1",
-                    "latest_patch_checked": "2026-11-29",
+                    "latest_patch": "13.45.0",
+                    "latest_patch_checked": "2026-12-07",
                     "requires": {
                         "php": {
                             "min": "8.3",
@@ -147,8 +147,8 @@
         "slim": {
             "versions": {
                 "4": {
-                    "latest_patch": "4.16.0",
-                    "latest_patch_checked": "2026-11-30",
+                    "latest_patch": "4.16.1",
+                    "latest_patch_checked": "2026-12-07",
                     "current": true,
                     "requires": {
                         "php": {
@@ -176,14 +176,14 @@
                 "24": {
                     "active_until": "2026-10-20",
                     "security_until": "2028-04-30",
-                    "latest_patch": "24.22.3",
-                    "latest_patch_checked": "2026-11-16"
+                    "latest_patch": "24.23.0",
+                    "latest_patch_checked": "2026-12-01"
                 },
                 "26": {
                     "active_until": "2027-10-20",
                     "security_until": "2029-04-30",
-                    "latest_patch": "26.13.1",
-                    "latest_patch_checked": "2026-11-16"
+                    "latest_patch": "26.14.0",
+                    "latest_patch_checked": "2026-12-01"
                 }
             }
         },
