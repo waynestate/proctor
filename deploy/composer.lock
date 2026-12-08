@@ -1879,16 +1879,16 @@
         },
         {
             "name": "waynestate/helmet",
-            "version": "1.5.1",
+            "version": "1.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/waynestate/helmet.git",
-                "reference": "453724b7f176d8a1f90607d45319c05986ed145c"
+                "reference": "cda615fbfda8926ed5e3c38cd25e12e4cc58ffde"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/waynestate/helmet/zipball/453724b7f176d8a1f90607d45319c05986ed145c",
-                "reference": "453724b7f176d8a1f90607d45319c05986ed145c",
+                "url": "https://api.github.com/repos/waynestate/helmet/zipball/cda615fbfda8926ed5e3c38cd25e12e4cc58ffde",
+                "reference": "cda615fbfda8926ed5e3c38cd25e12e4cc58ffde",
                 "shasum": ""
             },
             "require": {
@@ -1951,8 +1951,8 @@
                 "issues": "https://git.wayne.edu/enterprise-apps/helmet/-/issues",
                 "source": "https://github.com/waynestate/helmet"
             },
-            "time": "2026-11-22T03:24:34+00:00",
-            "published-time": "2026-11-22T03:35:20+00:00"
+            "time": "2026-12-03T19:19:00+00:00",
+            "published-time": "2026-12-03T19:21:19+00:00"
         },
         {
             "name": "waynestate/proctor",
