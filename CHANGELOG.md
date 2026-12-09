@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: the dev dependency on waynestate/advisor moves to ^1.0 (lock at 1.0.2); no code change.
 - Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy) and adds the nodev-smoke component; its composer-audit lock check is on by default.
