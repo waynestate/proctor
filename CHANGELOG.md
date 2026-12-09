@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Changed: the dev dependency on waynestate/advisor moves to ^1.0 (lock at 1.0.2); no code change.
+- Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy) and adds the nodev-smoke component; its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Changed: CI pins Preflight 0.13.1 (components and the a11y checker copy). The a11y component's image default moves to Playwright v1.65.1-noble and its @axe-core/playwright default to 4.14.1, so the local a11y scripts and tools/a11y follow; the vendored checker is byte for byte the 0.13.0 one.

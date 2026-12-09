@@ -47,10 +47,10 @@ site checks fail on stale files.
 
 ## CI
 
-- **GitLab:** Preflight 0.14.0's `php-test` (PHP 8.3, 8.4, 8.5), `composer-audit`, `nodev-smoke`, `proctor` (on the `deploy/` layer;
+- **GitLab:** Preflight 0.15.0's `php-test` (PHP 8.3, 8.4, 8.5, 8.6), `composer-audit`, `nodev-smoke`, `proctor` (on the `deploy/` layer;
   it blocks the pipeline) and `a11y` (every page under `site/`) components, plus the
   `composer-ci`, `wayneui-copies`, `creed-copy-refresh` (scheduled) and `release-phar` (tags) jobs.
-- Green means `composer ci` passed on all three PHP versions.
+- Green means `composer ci` passed on all four PHP versions.
 
 ## The release-phar job
 

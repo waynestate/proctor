@@ -25,7 +25,7 @@ final class PreflightGatesCheckTest extends TestCase
 include:
   - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@0.4.0
     inputs:
-      php_versions: ["8.3", "8.4", "8.5"]
+      php_versions: ["8.3", "8.4", "8.5", "8.6"]
   - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@0.4.0
   - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@0.4.0
     inputs:

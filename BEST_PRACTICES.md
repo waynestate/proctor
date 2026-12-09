@@ -184,7 +184,7 @@ Sources: [PHP supported versions](https://www.php.net/supported-versions.php); t
 
 **How the stack holds it: Partially.** PROCTOR's own pipeline includes the Preflight `proctor` component; it checks
 `deploy/` against CREED's policy and blocks the pipeline when that check fails. What remains: PROCTOR requires
-`php: ^8.3`, and its pipeline tests 8.3, 8.4 and 8.5. PHP 8.3 is security-only and reaches end of life on 2027-12-31,
+`php: ^8.3`, and its pipeline tests 8.3, 8.4, 8.5 and 8.6. PHP 8.3 is security-only and reaches end of life on 2027-12-31,
 so the floor must move to `^8.4` before then or the floor check fails on PROCTOR itself.
 
 ### 2.7 Put the end date in the security-only warning (second pass)
@@ -867,7 +867,7 @@ Why: a checker that is wrong in silence is dangerous.
 
 Sources: [GitLab: test with a sample project that exercises the tool](https://docs.gitlab.com/ci/components/).
 
-**How the stack holds it: Checked.** PROCTOR's pipeline runs PHPUnit on PHP 8.3 to 8.5 through the Preflight
+**How the stack holds it: Checked.** PROCTOR's pipeline runs PHPUnit on PHP 8.3 to 8.6 through the Preflight
 `php-test` component, with fixtures for pass, end of life, unbounded and expired override. The audit parsing path
 is covered by `tests/ComposerAuditCheckTest.php`, which unit-tests the parsing with a stub runner, so no fixture
 needs a real `composer audit`.
