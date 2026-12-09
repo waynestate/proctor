@@ -185,7 +185,7 @@ $application->addCommand(new class extends Command {
             );
             return 2;
         }
-        if (null !== $record && null !== $json) {
+        if (null !== $record) {
             try {
                 RecordFile::write($record, $json);
             } catch (ToolError $e) {
