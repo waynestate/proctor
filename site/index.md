@@ -638,12 +638,15 @@ Transfer students, new this term
 - ![Parity logo](https://proctor.apps.wayne.edu/assets/marks/parity.png)
   [Parity](https://parity.apps.wayne.edu/)
   Runs Citadel on your computer: a practice exam on the real paper. Version 0.2.0 is out.
-- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://proctor.apps.wayne.edu/assets/marks/peregrine.png)
-  PEREGRINE
-  Markdown to accessible PDF. In development, no release yet.
 - ![Drawbridge logo](https://proctor.apps.wayne.edu/assets/marks/drawbridge.png)
   [Drawbridge](https://drawbridge.apps.wayne.edu/)
   A gateway that signs people in through Entra ID before they reach a Citadel app.
 - ![ADVISOR logo](https://proctor.apps.wayne.edu/assets/marks/advisor.png)
   [ADVISOR](https://advisor.apps.wayne.edu/)
   An MCP server. Its `run_proctor_check` tool runs your app's PROCTOR for your agent.
+
+Admitted, starts next term
+
+- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://proctor.apps.wayne.edu/assets/marks/peregrine.png)
+  PEREGRINE
+  Markdown to accessible PDF. In development, no release yet.
