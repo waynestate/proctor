@@ -2,7 +2,9 @@
 
 > PROCTOR checks a PHP app against CREED's version policy from the command line: PHP support, patch levels, Composer constraints, the audit, MySQL 5.6 and CI. It writes text, JSON, GitLab Code Quality or SARIF.
 
-**Policy Rules Of Code, Tested On Release.** The invigilator your composer.lock didn't know it needed: no phones,
+**P**olicy **R**ules **O**f **C**ode, **T**ested **O**n **R**elease.
+
+The invigilator your composer.lock didn't know it needed: no phones,
 no EOL PHP.
 
 PROCTOR is a framework-free PHP CLI that measures a PHP application against

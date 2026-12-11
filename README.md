@@ -10,7 +10,9 @@
   <img src="docs/readme/badges/exit.svg" alt="exit codes: 0 pass, 1 fail, 2 tripped">
 </p>
 
-**Policy Rules Of Code, Tested On Release.** The invigilator your composer.lock didn't know it needed: no phones,
+**P**olicy **R**ules **O**f **C**ode, **T**ested **O**n **R**elease.
+
+The invigilator your composer.lock didn't know it needed: no phones,
 no EOL PHP.
 
 PROCTOR is a framework-free PHP CLI that measures a PHP application against
