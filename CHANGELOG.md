@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Site: on the front page's seating chart PEREGRINE gets its own desk under "Admitted, starts next term", drawn in pencil, so the transfer students sit in full rows again (six desks: two rows of three, three of two, or two of four).
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
