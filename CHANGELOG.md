@@ -236,7 +236,7 @@
 
 - Added: `raw-identity-header` warns, never fails, when app code reads an identity header directly instead of taking the user from SESAME: a string key on `$_SERVER` or `$_ENV`, the quoted argument of `getenv()` or `apache_getenv()`, the quoted first argument of the request's `header()`, `server()`, `hasHeader()`, `getHeader()` or `getHeaderLine()` methods (and of `get()` on a `->headers` object), or a key on the result of `getallheaders()` or `apache_request_headers()` (rule id `proctor/raw-identity-header`). Only SESAME's gateway driver may read those headers: it verifies the signed assertion first (CREED auth-3). Warnings only.
 - Changed: the stack's CI needs GitLab 18.7 or later; BEST_PRACTICES 8.7 now names the floor, and the install page lists it under Requirements and names git.wayne.edu as the canonical repository.
-- Changed: The canonical repository is git.wayne.edu (ADR-0021); docs, links and package metadata no longer point at the archived nougat copy.
+- Changed: The canonical repository is git.wayne.edu (ADR-0021); docs, links and package metadata no longer point at the archived copy.
 - Added: The Proof page records its last run.
 - Added: `node-eol` grades every Node version the repository pins (`.nvmrc`, `.node-version`, package.json `volta.node`, an official `node` image in `.gitlab-ci.yml` or on a Dockerfile `FROM` line) against the policy's node lines as of `--today`, with the same table as php-floor: active passes, security-only warns with the days left, eol fails, and past the grace window it fails as `eol_grace_expired` (rule id `proctor/node-eol`). `engines.node` warns at worst (`proctor/node-eol/engines`) and an odd major always warns (`proctor/node-eol/odd-major`). Silent when the policy has no node component.
 - Note: node-eol can turn a passing run into a failing one: an app that pins an end-of-life Node line (Node 20 or older under the bundled policy, as of 2026-04-30) now fails. Node 20 left security support on 2026-04-30 and is past the grace window, so it fails as `eol_grace_expired`, which no override softens: move to Node 22 or 24.
@@ -299,7 +299,7 @@
 - Changed: CI pulls its Docker Hub images through the GitLab Dependency Proxy (the group's CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX), so pipelines no longer hit Docker Hub's anonymous pull limit.
 - Fixed: the BEST_PRACTICES gap list marks the items already built.
 - Fixed: BEST_PRACTICES tags for 4.5, 4.7, 5.6, 6.4 and 8.3 match the code.
-- Changed: docs and package metadata name nougat as the canonical repository, with git.wayne.edu and GitHub as read-only mirrors, until git.wayne.edu has CI runners.
+- Changed: docs and package metadata name the previous server as the canonical repository, with git.wayne.edu and GitHub as read-only mirrors, until git.wayne.edu has CI runners.
 - Fixed: BEST_PRACTICES tags for 1.3 and 8.1 match the code.
 
 ## 0.3.1 (2026-11-02)
