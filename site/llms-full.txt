@@ -1286,12 +1286,9 @@ Transfer students, new this term
 - ![ADVISOR logo](https://proctor.apps.wayne.edu/assets/marks/advisor.png)
   [ADVISOR](https://advisor.apps.wayne.edu/)
   An MCP server. Its `run_proctor_check` tool runs your app's PROCTOR for your agent.
-
-Admitted, starts next term
-
 - ![PEREGRINE logo: a green P with a falcon's head in its counter](https://proctor.apps.wayne.edu/assets/marks/peregrine.png)
-  PEREGRINE
-  Markdown to accessible PDF. In development, no release yet.
+  [PEREGRINE](https://peregrine.apps.wayne.edu/)
+  Plain Markdown in, branded, accessible PDF out: every paper handed in typeset. Version 0.1.0 is out.
 
 ---
 

@@ -709,10 +709,6 @@ a:hover { color: var(--crimson); }
   font-family: var(--f-hand); font-size: 1.15rem; color: var(--muted); white-space: nowrap;
 }
 .seating .desk--front { margin-top: 28px; }
-/* Admitted, not yet sitting exams: the desk is drawn in pencil and the chair
-   is still pushed in. One desk on its own row is the point, not a gap. */
-.desk--admitted { background: transparent; border: 1.5px dashed rgba(20, 37, 33, .38); box-shadow: none; }
-.desk--admitted::after { background: rgba(20, 37, 33, .12); }
 
 /* ----------------------------------------------------------------- footer */
 .foot { position: relative; z-index: 1; background: var(--green); color: var(--cream); padding-block: 48px; }
