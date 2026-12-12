@@ -161,6 +161,6 @@ final class IgnoreMarkers
         }
         $lines = @file(rtrim($this->appPath, '/\\') . '/' . $path, FILE_IGNORE_NEW_LINES);
 
-        return $this->lines[$path] = $lines === false ? null : array_values(array_map('strval', $lines));
+        return $this->lines[$path] = $lines === false ? null : array_map('strval', $lines);
     }
 }
