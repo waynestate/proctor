@@ -644,6 +644,31 @@ MIT, Wayne State University, Enterprise Applications.
 
 Found a security problem? See [SECURITY.md](https://github.com/waynestate/proctor/blob/HEAD/SECURITY.md); please do not open a public issue.
 
+### Where it sits in WELD
+
+PROCTOR is one part of WELD, the Wayne State application stack: the one that checks an app. The class roster, in seat order:
+
+| Part | What it is |
+|---|---|
+| **WayneUI** | interface (project 0) |
+| **CREED** | version policy and written standards |
+| **PROCTOR** | checks an app |
+| **SESAME** | sign-in inside the app |
+| **HELMET** | runtime baseline |
+| **Sourdough** | starter |
+| **Preflight** | CI components |
+| **Pinstripe** | coding standard |
+| **Booster** | upgrades |
+| **Rollcall** | fleet census |
+| **Drawbridge** | sign-in gateway |
+| **Squire** | deploy kit |
+| **Parity** | Citadel on your computer |
+| **PEREGRINE** | Markdown to accessible PDF |
+| **ADVISOR** | MCP server |
+| **WELD** | the Laravel starter app |
+
+The table is generated from ADVISOR's parts list: with ADVISOR cloned beside this repo, `composer stack-parts` rewrites it, and the `stack-parts` CI job fails when it drifts.
+
 ---
 
 Source: https://proctor.apps.wayne.edu/
