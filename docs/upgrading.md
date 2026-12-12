@@ -7,6 +7,24 @@ description: How to upgrade PROCTOR to a newer release and note the changes that
 
 PROCTOR is the invigilator, so upgrading it is a seat change, not a new exam: same hall, fresher pen. This page tells you how to move an app from one PROCTOR release to the next and which changes affect your runs. Start with the release that has a break, then work down to the additive ones.
 
+## Unreleased (1.1.0)
+
+A minor release: `^1.0` picks it up with `composer update waynestate/proctor`. No verdict gets stricter; some `raw-oci` warnings can become info notes.
+
+### Breaking
+
+- None.
+
+### Changed
+
+- New: a reasoned line marker, `proctor-ignore <check-id>: <reason>`, on a flagged line or the line directly above it, turns that finding into an info note ending in `(allowed: <reason>)`, for the checks that opt in. `raw-oci` is the first. Warnings only; an `eol_grace_expired` fail never. See [Overrides](guides/overrides.md#allowing-a-warning-in-place-proctor-ignore-markers).
+- `raw-oci` no longer warns on an unchanged Squire kit file: a file listed in `.squire.json` whose content still has the recorded sha256, such as Squire's `oracle-check.php`, earns an info note instead.
+
+### Steps
+
+1. `composer update waynestate/proctor`.
+2. Where an Oracle call is the app's Oracle layer on purpose, add `// proctor-ignore raw-oci: <reason>` above it. Move every other direct read into a TELLER named query.
+
 ## 1.0.0
 
 Released 2026-11-29. The first stable release, and a major version: under 0.x, `^0.18` does not pick it up, so change the constraint to `^1.0`, then run `composer update waynestate/proctor`. From here on `^1.0` picks up every 1.x release. An install on 0.x says so in its update notice, which links to this page because the major changed. Three new checks can report on apps that passed before; all three warn and never fail.
