@@ -1,0 +1,10 @@
+{
+    "squire": "fixture: what Squire wrote; health.php has been edited since.",
+    "version": "0.13.5",
+    "target": "laravel",
+    "groups": ["release"],
+    "files": {
+        "health.php": "0000000000000000000000000000000000000000000000000000000000000000",
+        "oracle-check.php": "69e2ddd33273a82a44fc8d5a45b1ace5817cada1cbc29d4d95193196ef3e98c7"
+    }
+}

@@ -34,9 +34,25 @@ use Waynestate\Proctor\Code\RepoFiles;
  *
  * One warning per call, never a fail. The proctor notices the student who
  * brought their own answer key to the exam.
+ *
+ * Two allowances turn a call into an info note ending in "(allowed:
+ * <reason>)", visible but not counted:
+ *
+ * - the app's own word: a proctor-ignore raw-oci: <reason> marker on the
+ *   call's line or the line directly above it (AllowsIgnoreMarker; applied
+ *   by IgnoreMarkers), for code that is the app's Oracle layer on purpose,
+ * - Squire's kit: a file listed in the files object of the app's
+ *   .squire.json whose content still has the sha256 recorded there (line
+ *   endings normalized to LF, as Squire hashes), such as Squire's
+ *   deploy-time Oracle probe oracle-check.php. That file is the stack's
+ *   code, not the app's; once the app edits it, the hash no longer matches
+ *   and it is graded like any other file.
  */
-final class RawOciCheck implements CheckInterface
+final class RawOciCheck implements CheckInterface, AllowsIgnoreMarker
 {
+    /** The reason an unchanged Squire kit file's calls are allowed. */
+    private const SQUIRE_REASON = 'an unchanged Squire kit file (.squire.json), so the Oracle call is Squire\'s, not the app\'s';
+
     /** Directory names skipped at any depth. */
     private const SKIP_DIRS = ['vendor', 'node_modules', 'storage', 'tests', '.git'];
 
@@ -62,6 +78,7 @@ final class RawOciCheck implements CheckInterface
         $appPath = rtrim($context->appPath, '/\\');
         $findings = [];
         $phpFiles = new PhpFiles();
+        $squireFiles = $this->squireFiles($appPath);
         foreach (RepoFiles::list($appPath, $context->timeout, self::SKIP_DIRS)->files as $path) {
             if (!str_ends_with($path, '.php') || str_ends_with($path, '.blade.php')) {
                 continue;
@@ -70,8 +87,10 @@ final class RawOciCheck implements CheckInterface
             if ($statements === null) {
                 continue;
             }
+            $squireOwned = isset($squireFiles[$path]) && $this->unchanged($appPath . '/' . $path, $squireFiles[$path]);
             foreach ($this->oracleCalls($phpFiles, $phpFiles->resolveNames($statements)) as [$line, $label]) {
-                $findings[] = $this->warning($path, $line, $label);
+                $warning = $this->warning($path, $line, $label);
+                $findings[] = $squireOwned ? $this->allowed($warning, self::SQUIRE_REASON) : $warning;
             }
         }
 
@@ -114,6 +133,63 @@ final class RawOciCheck implements CheckInterface
         usort($calls, static fn(array $a, array $b): int => $a[0] <=> $b[0]);
 
         return $calls;
+    }
+
+    /**
+     * A marker may allow any raw-oci warning; raw-oci never fails, and a fail
+     * would not be the marker's to allow.
+     */
+    public function allowsIgnoreMarker(Finding $finding): bool
+    {
+        return $finding->checkId === $this->id() && $finding->status === Finding::STATUS_WARNING;
+    }
+
+    /**
+     * The files Squire recorded in the app root's .squire.json, as
+     * app-relative path => the sha256 it recorded (hex, an optional
+     * "sha256:" prefix dropped). A missing, unreadable or invalid manifest
+     * is the same as no manifest.
+     *
+     * @return array<string, string>
+     */
+    private function squireFiles(string $appPath): array
+    {
+        $raw = @file_get_contents($appPath . '/.squire.json');
+        $data = $raw === false ? null : json_decode($raw, true);
+        if (!is_array($data) || !is_array($data['files'] ?? null)) {
+            return [];
+        }
+
+        $files = [];
+        foreach ($data['files'] as $path => $hash) {
+            if (is_string($path) && is_string($hash) && preg_match('/^(?:sha256:)?([0-9a-f]{64})$/i', $hash, $matches) === 1) {
+                $files[$path] = strtolower($matches[1]);
+            }
+        }
+
+        return $files;
+    }
+
+    /**
+     * Whether a file still holds what Squire wrote: the sha256 of its content
+     * with CRLF line endings turned into LF equals the recorded hash.
+     */
+    private function unchanged(string $file, string $hash): bool
+    {
+        $content = @file_get_contents($file);
+
+        return $content !== false && hash_equals($hash, hash('sha256', str_replace("\r\n", "\n", $content)));
+    }
+
+    private function allowed(Finding $warning, string $reason): Finding
+    {
+        return new Finding(
+            $warning->checkId,
+            Finding::STATUS_INFO,
+            $warning->message . sprintf(' (allowed: %s)', $reason),
+            $warning->path,
+            $warning->line,
+        );
     }
 
     private function warning(string $path, int $line, string $label): Finding

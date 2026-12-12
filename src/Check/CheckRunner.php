@@ -13,8 +13,10 @@ use Waynestate\Proctor\ToolError;
 /**
  * Validates the app under test and runs the checks in the given order.
  *
- * After all checks have run, active overrides are applied to the findings
- * (fail -> warning), except for fails whose state is eol_grace_expired.
+ * After all checks have run, reasoned proctor-ignore line markers are applied
+ * (IgnoreMarkers: warning -> info, only for checks that opt in), then active
+ * overrides (fail -> warning), except for fails whose state is
+ * eol_grace_expired.
  */
 final class CheckRunner
 {
@@ -75,6 +77,10 @@ final class CheckRunner
                 $unapplied[] = $finding;
             }
         }
+
+        // Reasoned line markers first (warning -> info, for the checks that
+        // opt in), so an override's warning is never then marked away.
+        $unapplied = (new IgnoreMarkers($this->appPath, $this->checks))->apply($unapplied);
 
         $applier = new OverrideApplier(
             $this->overrides,

@@ -103,6 +103,54 @@ final class RawOciCheckTest extends ProctorTestCase
     }
 
     #[Test]
+    public function aReasonedMarkerOrAnUnchangedSquireKitFileAllowsTheCallVisibly(): void
+    {
+        $run = $this->runProctor($this->app('raw-oci-allowed-app'));
+        $gateway = 'app/Oracle/Gateway.php';
+        $squire = ' (allowed: an unchanged Squire kit file (.squire.json), so the Oracle call is Squire\'s, not the app\'s)';
+
+        self::assertSame([
+            // The marker on the line above, and the marker on the call's own line (a block comment's closer is not
+            // part of the reason).
+            "INFO raw-oci: `oci_connect()` at {$gateway}:13" . self::TAIL . ' (allowed: the app\'s one Oracle layer; values reach Oracle only as binds)',
+            "INFO raw-oci: `oci_parse()` at {$gateway}:18" . self::TAIL . ' (allowed: same layer, statement prepared for binds)',
+            // A marker with no reason, one two lines up, and one naming another check allow nothing.
+            "WARN raw-oci: `oci_connect()` at {$gateway}:24" . self::TAIL,
+            "WARN raw-oci: `ocilogon()` at {$gateway}:27" . self::TAIL,
+            "WARN raw-oci: `oci_parse()` at {$gateway}:29" . self::TAIL,
+            // Listed in .squire.json, but edited since: the app's code now.
+            'WARN raw-oci: `oci_connect()` at health.php:4' . self::TAIL,
+            // Listed in .squire.json and unchanged: Squire's probe, not the app's.
+            'INFO raw-oci: `oci_connect()` at oracle-check.php:4' . self::TAIL . $squire,
+            'INFO raw-oci: `oci_parse()` at oracle-check.php:5' . self::TAIL . $squire,
+        ], $this->ociLines($run['stdout']));
+    }
+
+    #[Test]
+    public function allowedCallsAreInfoNotesWithTheirRuleFileAndLineKept(): void
+    {
+        $data = json_decode($this->runProctor($this->app('raw-oci-allowed-app'), 'json')['stdout'], true);
+        self::assertIsArray($data);
+
+        $seen = [];
+        foreach ($data['findings'] as $finding) {
+            if ($finding['check_id'] === 'raw-oci') {
+                $seen[] = sprintf('%s %s %s:%d', $finding['rule_id'], $finding['status'], $finding['path'], $finding['line']);
+            }
+        }
+        self::assertSame([
+            'proctor/raw-oci info app/Oracle/Gateway.php:13',
+            'proctor/raw-oci info app/Oracle/Gateway.php:18',
+            'proctor/raw-oci warning app/Oracle/Gateway.php:24',
+            'proctor/raw-oci warning app/Oracle/Gateway.php:27',
+            'proctor/raw-oci warning app/Oracle/Gateway.php:29',
+            'proctor/raw-oci warning health.php:4',
+            'proctor/raw-oci info oracle-check.php:4',
+            'proctor/raw-oci info oracle-check.php:5',
+        ], $seen);
+    }
+
+    #[Test]
     public function aCleanAppHasNoFindings(): void
     {
         $stdout = $this->runProctor($this->app('raw-oci-clean-app'))['stdout'];
