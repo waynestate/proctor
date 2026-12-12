@@ -8,10 +8,10 @@
 <meta name="description" content="Every setting PROCTOR reads, from the --policy option and the PROCTOR_POLICY variable to the extra.proctor keys in composer.json.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/proctor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="configuration.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -54,16 +54,16 @@
 </thead>
 <tbody>
 <tr>
-<td>PROCTOR_ALLOW_OVERRIDES</td>
-<td>Set to exactly 1 by a trusted job (a protected or group-level CI variable, never the app's .gitlab-ci.yml) to allow --policy and --today in CI</td>
-<td>none</td>
-<td>src/Policy/CiGuard.php</td>
+<td data-label="Variable">PROCTOR_ALLOW_OVERRIDES</td>
+<td data-label="Meaning">Set to exactly 1 by a trusted job (a protected or group-level CI variable, never the app's .gitlab-ci.yml) to allow --policy and --today in CI</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">src/Policy/CiGuard.php</td>
 </tr>
 <tr>
-<td>PROCTOR_POLICY</td>
-<td>Path to a CREED-format policy file; tried before the app's vendor copy and the bundled copy when --policy is absent</td>
-<td>none</td>
-<td>src/Policy/PolicyResolver.php</td>
+<td data-label="Variable">PROCTOR_POLICY</td>
+<td data-label="Meaning">Path to a CREED-format policy file; tried before the app's vendor copy and the bundled copy when --policy is absent</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">src/Policy/PolicyResolver.php</td>
 </tr>
 </tbody>
 </table></div>
@@ -97,14 +97,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>github-mirror</code></td>
-<td><code>false</code></td>
-<td>Marks a private stack package that must never be on GitHub: a shipped <code>.github/workflows/ci.yml</code> then warns (<code>proctor/ci-pipelines/github-private</code>) along with the warning-only rules.</td>
+<td data-label="Key"><code>github-mirror</code></td>
+<td data-label="Values"><code>false</code></td>
+<td data-label="Effect">Marks a private stack package that must never be on GitHub: a shipped <code>.github/<wbr>workflows/<wbr>ci.<wbr>yml</code> then warns (<code>proctor/<wbr>ci-pipelines/<wbr>github-private</code>) along with the warning-only rules.</td>
 </tr>
 <tr>
-<td><code>wayneui.copies</code></td>
-<td><code>warn</code> (default), <code>fail</code></td>
-<td>In <code>fail</code> mode a behind committed copy of WayneUI is a failure, with a sentence naming the setting appended to its message, while findings from composer.lock and package-lock.json stay warnings. Only committed copies are affected by the setting, and an offline run never fails in either mode, because an unknown latest is always just the info skipped finding.</td>
+<td data-label="Key"><code>wayneui.copies</code></td>
+<td data-label="Values"><code>warn</code> (default), <code>fail</code></td>
+<td data-label="Effect">In <code>fail</code> mode a behind committed copy of WayneUI is a failure, with a sentence naming the setting appended to its message, while findings from composer.lock and package-lock.json stay warnings. Only committed copies are affected by the setting, and an offline run never fails in either mode, because an unknown latest is always just the info skipped finding.</td>
 </tr>
 </tbody>
 </table></div>

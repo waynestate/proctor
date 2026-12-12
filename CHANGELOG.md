@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
+
 ## 1.1.0 (2026-12-12)
 
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.

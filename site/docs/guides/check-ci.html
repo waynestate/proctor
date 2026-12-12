@@ -8,10 +8,10 @@
 <meta name="description" content="The checks that verify CI pipelines run composer ci, that Preflight includes are pinned to a release tag or a commit SHA, and that its gates run and block.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/proctor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="check-ci.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -80,52 +80,52 @@ include:
 </thead>
 <tbody>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/gitlab-missing</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>gitlab-missing</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/gitlab-parse</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>gitlab-parse</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/gitlab-no-ci</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>gitlab-no-ci</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/gitlab-include-missing</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>gitlab-include-missing</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/github-parse</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>github-parse</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/github-no-ci</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>github-no-ci</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/github-private</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>github-private</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/unpinned-uses</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>unpinned-uses</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/composer-audit-off</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>composer-audit-off</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/composer-update</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>composer-update</code></td>
 </tr>
 <tr>
-<td><code>ci-pipelines</code></td>
-<td><code>proctor/ci-pipelines/allow-overrides</code></td>
+<td data-label="Check"><code>ci-pipelines</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>ci-pipelines/<wbr>allow-overrides</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -146,16 +146,16 @@ include:
 </thead>
 <tbody>
 <tr>
-<td><code>preflight-pinned</code></td>
-<td><code>proctor/preflight-pinned</code></td>
+<td data-label="Check"><code>preflight-pinned</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-pinned</code></td>
 </tr>
 <tr>
-<td><code>preflight-pinned</code></td>
-<td><code>proctor/preflight-pinned/unpinned</code></td>
+<td data-label="Check"><code>preflight-pinned</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-pinned/<wbr>unpinned</code></td>
 </tr>
 <tr>
-<td><code>preflight-pinned</code></td>
-<td><code>proctor/preflight-pinned/script-override</code></td>
+<td data-label="Check"><code>preflight-pinned</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-pinned/<wbr>script-override</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -179,32 +179,32 @@ include:
 </thead>
 <tbody>
 <tr>
-<td><code>preflight-gates</code></td>
-<td><code>proctor/preflight-gates</code></td>
+<td data-label="Check"><code>preflight-gates</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-gates</code></td>
 </tr>
 <tr>
-<td><code>preflight-gates</code></td>
-<td><code>proctor/preflight-gates/no-include</code></td>
+<td data-label="Check"><code>preflight-gates</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-gates/<wbr>no-include</code></td>
 </tr>
 <tr>
-<td><code>preflight-gates</code></td>
-<td><code>proctor/preflight-gates/allow-failure</code></td>
+<td data-label="Check"><code>preflight-gates</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-gates/<wbr>allow-failure</code></td>
 </tr>
 <tr>
-<td><code>preflight-gates</code></td>
-<td><code>proctor/preflight-gates/no-proctor-job</code></td>
+<td data-label="Check"><code>preflight-gates</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-gates/<wbr>no-proctor-job</code></td>
 </tr>
 <tr>
-<td><code>preflight-gates</code></td>
-<td><code>proctor/preflight-gates/proctor-command</code></td>
+<td data-label="Check"><code>preflight-gates</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-gates/<wbr>proctor-command</code></td>
 </tr>
 <tr>
-<td><code>preflight-gates</code></td>
-<td><code>proctor/preflight-gates/skipped</code></td>
+<td data-label="Check"><code>preflight-gates</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-gates/<wbr>skipped</code></td>
 </tr>
 <tr>
-<td><code>preflight-gates</code></td>
-<td><code>proctor/preflight-gates/manual</code></td>
+<td data-label="Check"><code>preflight-gates</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>preflight-gates/<wbr>manual</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -223,8 +223,8 @@ include:
 </thead>
 <tbody>
 <tr>
-<td><code>mysql56-ci</code></td>
-<td><code>proctor/mysql56-ci/no-job</code></td>
+<td data-label="Check"><code>mysql56-ci</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>mysql56-ci/<wbr>no-job</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -241,32 +241,32 @@ include:
 </thead>
 <tbody>
 <tr>
-<td><code>portability</code></td>
-<td><code>proctor/portability</code></td>
+<td data-label="Check"><code>portability</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>portability</code></td>
 </tr>
 <tr>
-<td><code>portability</code></td>
-<td><code>proctor/portability/host-path</code></td>
+<td data-label="Check"><code>portability</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>portability/<wbr>host-path</code></td>
 </tr>
 <tr>
-<td><code>portability</code></td>
-<td><code>proctor/portability/proxy-address</code></td>
+<td data-label="Check"><code>portability</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>portability/<wbr>proxy-address</code></td>
 </tr>
 <tr>
-<td><code>portability</code></td>
-<td><code>proctor/portability/local-session</code></td>
+<td data-label="Check"><code>portability</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>portability/<wbr>local-session</code></td>
 </tr>
 <tr>
-<td><code>portability</code></td>
-<td><code>proctor/portability/htaccess-php-setting</code></td>
+<td data-label="Check"><code>portability</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>portability/<wbr>htaccess-php-setting</code></td>
 </tr>
 <tr>
-<td><code>portability</code></td>
-<td><code>proctor/portability/parse-error</code></td>
+<td data-label="Check"><code>portability</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>portability/<wbr>parse-error</code></td>
 </tr>
 <tr>
-<td><code>portability</code></td>
-<td><code>proctor/portability/dynamic-call</code></td>
+<td data-label="Check"><code>portability</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>portability/<wbr>dynamic-call</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -283,8 +283,8 @@ include:
 </thead>
 <tbody>
 <tr>
-<td><code>destructive-deploy</code></td>
-<td><code>proctor/destructive-deploy</code></td>
+<td data-label="Check"><code>destructive-deploy</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>destructive-deploy</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -302,8 +302,8 @@ include:
 </thead>
 <tbody>
 <tr>
-<td><code>instant-client-committed</code></td>
-<td><code>proctor/instant-client-committed</code></td>
+<td data-label="Check"><code>instant-client-committed</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>instant-client-committed</code></td>
 </tr>
 </tbody>
 </table></div>

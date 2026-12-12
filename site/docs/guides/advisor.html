@@ -8,10 +8,10 @@
 <meta name="description" content="Install the ADVISOR module so a coding agent can ask PROCTOR which rules exist and which are in the deploy gate, and run PROCTOR&#039;s file checks on an app folder in-process, with the two read-only tools proctor_rules and proctor_check.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/proctor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="advisor.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -111,49 +111,49 @@ message, the same one <code>proctor check</code> prints before it exits 2.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>composer-audit</code></td>
-<td><code>starts a subprocess</code></td>
-<td><code>composer audit</code></td>
+<td data-label="Check"><code>composer-audit</code></td>
+<td data-label="Reason"><code>starts a subprocess</code></td>
+<td data-label="What it would run"><code>composer audit</code></td>
 </tr>
 <tr>
-<td><code>composer-version</code></td>
-<td><code>starts a subprocess</code></td>
-<td><code>composer --version</code></td>
+<td data-label="Check"><code>composer-version</code></td>
+<td data-label="Reason"><code>starts a subprocess</code></td>
+<td data-label="What it would run"><code>composer --version</code></td>
 </tr>
 <tr>
-<td><code>instant-client-committed</code></td>
-<td><code>starts a subprocess</code></td>
-<td>git, to see what is committed</td>
+<td data-label="Check"><code>instant-client-committed</code></td>
+<td data-label="Reason"><code>starts a subprocess</code></td>
+<td data-label="What it would run">git, to see what is committed</td>
 </tr>
 <tr>
-<td><code>lock-tracked</code></td>
-<td><code>starts a subprocess</code></td>
-<td>git, to see whether composer.lock is committed</td>
+<td data-label="Check"><code>lock-tracked</code></td>
+<td data-label="Reason"><code>starts a subprocess</code></td>
+<td data-label="What it would run">git, to see whether composer.lock is committed</td>
 </tr>
 <tr>
-<td><code>wayneui-forked-views</code></td>
-<td><code>starts a subprocess</code></td>
-<td><code>git ls-files</code></td>
+<td data-label="Check"><code>wayneui-forked-views</code></td>
+<td data-label="Reason"><code>starts a subprocess</code></td>
+<td data-label="What it would run"><code>git ls-files</code></td>
 </tr>
 <tr>
-<td><code>wayneui-outdated</code></td>
-<td><code>starts a subprocess</code></td>
-<td><code>composer show</code> (which asks Packagist) and git</td>
+<td data-label="Check"><code>wayneui-outdated</code></td>
+<td data-label="Reason"><code>starts a subprocess</code></td>
+<td data-label="What it would run"><code>composer show</code> (which asks Packagist) and git</td>
 </tr>
 <tr>
-<td><code>node-eol</code>, <code>raw-oci</code>, <code>oracle-sql-interpolation</code>, <code>oracle-credentials-literal</code>, <code>env-outside-config</code>, <code>raw-identity-header</code>, <code>robots-txt</code>, <code>served-folder</code>, <code>world-writable</code></td>
-<td><code>starts a subprocess</code></td>
-<td><code>git ls-files</code>, to grade only committed files</td>
+<td data-label="Check"><code>node-eol</code>, <code>raw-oci</code>, <code>oracle-sql-interpolation</code>, <code>oracle-credentials-literal</code>, <code>env-outside-config</code>, <code>raw-identity-header</code>, <code>robots-txt</code>, <code>served-folder</code>, <code>world-writable</code></td>
+<td data-label="Reason"><code>starts a subprocess</code></td>
+<td data-label="What it would run"><code>git ls-files</code>, to grade only committed files</td>
 </tr>
 <tr>
-<td><code>override-approver</code></td>
-<td><code>starts a subprocess</code></td>
-<td><code>git blame</code>, to see who wrote each override</td>
+<td data-label="Check"><code>override-approver</code></td>
+<td data-label="Reason"><code>starts a subprocess</code></td>
+<td data-label="What it would run"><code>git blame</code>, to see who wrote each override</td>
 </tr>
 <tr>
-<td><code>app-key</code>, <code>vite-secrets</code></td>
-<td><code>reads .env</code></td>
-<td>reads committed env files for an <code>APP_KEY</code>, or for <code>VITE_</code> variables that look like secrets</td>
+<td data-label="Check"><code>app-key</code>, <code>vite-secrets</code></td>
+<td data-label="Reason"><code>reads .env</code></td>
+<td data-label="What it would run">reads committed env files for an <code>APP_KEY</code>, or for <code>VITE_</code> variables that look like secrets</td>
 </tr>
 </tbody>
 </table></div>
@@ -170,19 +170,19 @@ developer's laptop, which can hold real secrets, is never opened:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>mysql-eol</code>, <code>mysql-minimum</code></td>
-<td><code>.env.example</code></td>
-<td>the <code>SQUIRE_MYSQL_IMAGE=</code> line</td>
+<td data-label="Check"><code>mysql-eol</code>, <code>mysql-minimum</code></td>
+<td data-label="Files it reads, when git lists them"><code>.env.example</code></td>
+<td data-label="What it reads in them">the <code>SQUIRE_<wbr>MYSQL_<wbr>IMAGE=</code> line</td>
 </tr>
 <tr>
-<td><code>app-debug</code></td>
-<td><code>.env.production</code></td>
-<td>the <code>APP_DEBUG</code> value</td>
+<td data-label="Check"><code>app-debug</code></td>
+<td data-label="Files it reads, when git lists them"><code>.env.production</code></td>
+<td data-label="What it reads in them">the <code>APP_DEBUG</code> value</td>
 </tr>
 <tr>
-<td><code>csp-unsafe-inline</code></td>
-<td><code>.env.example</code>, <code>.env.production</code></td>
-<td>the <code>HELMET_CSP=</code> lines</td>
+<td data-label="Check"><code>csp-unsafe-inline</code></td>
+<td data-label="Files it reads, when git lists them"><code>.env.example</code>, <code>.env.production</code></td>
+<td data-label="What it reads in them">the <code>HELMET_CSP=</code> lines</td>
 </tr>
 </tbody>
 </table></div>

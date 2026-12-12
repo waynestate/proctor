@@ -8,10 +8,10 @@
 <meta name="description" content="The four output formats PROCTOR writes: text, json, codequality and sarif.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/proctor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="formats.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -55,20 +55,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>text</code></td>
-<td>A header line with the tool and the versions of the external tools used (composer), then one line naming the policy in use (origin, path, refresh date), then one line per finding, then one line per override, then a RESULT line.</td>
+<td data-label="Format"><code>text</code></td>
+<td data-label="What it is">A header line with the tool and the versions of the external tools used (composer), then one line naming the policy in use (origin, path, refresh date), then one line per finding, then one line per override, then a RESULT line.</td>
 </tr>
 <tr>
-<td><code>json</code></td>
-<td>One machine-readable object with tool, version, path, today, result, exit, tools, policy, findings and overrides.</td>
+<td data-label="Format"><code>json</code></td>
+<td data-label="What it is">One machine-readable object with tool, version, path, today, result, exit, tools, policy, findings and overrides.</td>
 </tr>
 <tr>
-<td><code>codequality</code></td>
-<td>GitLab's Code Quality JSON: a single array of findings, so a merge request shows them.</td>
+<td data-label="Format"><code>codequality</code></td>
+<td data-label="What it is">GitLab's Code Quality JSON: a single array of findings, so a merge request shows them.</td>
 </tr>
 <tr>
-<td><code>sarif</code></td>
-<td>A SARIF 2.1.0 log: one run, one rule per check, one result per non-pass finding, so GitHub code scanning and other SARIF viewers show them.</td>
+<td data-label="Format"><code>sarif</code></td>
+<td data-label="What it is">A SARIF 2.1.0 log: one run, one rule per check, one result per non-pass finding, so GitHub code scanning and other SARIF viewers show them.</td>
 </tr>
 </tbody>
 </table></div>

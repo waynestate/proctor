@@ -8,10 +8,10 @@
 <meta name="description" content="What each PROCTOR exit code means: 0 for pass, 1 for one or more failures and 2 for a tool error.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/proctor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="exit-codes.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -52,16 +52,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>pass (warnings allowed)</td>
+<td data-label="Exit code"><code>0</code></td>
+<td data-label="Meaning">pass (warnings allowed)</td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>one or more failures</td>
+<td data-label="Exit code"><code>1</code></td>
+<td data-label="Meaning">one or more failures</td>
 </tr>
 <tr>
-<td><code>2</code></td>
-<td>tool error (bad options, unreadable policy, a present but malformed or unreadable composer.json, an overrides file that is malformed, unreadable, or names a check that is not registered, the overrides check or the override-approver check, or a <code>--record</code> file it could not write)</td>
+<td data-label="Exit code"><code>2</code></td>
+<td data-label="Meaning">tool error (bad options, unreadable policy, a present but malformed or unreadable composer.json, an overrides file that is malformed, unreadable, or names a check that is not registered, the overrides check or the override-approver check, or a <code>--record</code> file it could not write)</td>
 </tr>
 </tbody>
 </table></div>
@@ -79,16 +79,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>go: nothing blocked (held and waived failures, warnings allowed)</td>
+<td data-label="Exit code"><code>0</code></td>
+<td data-label="Meaning">go: nothing blocked (held and waived failures, warnings allowed)</td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>no-go: a failure is blocked (a first deploy, a regression against the baseline, or an expired override)</td>
+<td data-label="Exit code"><code>1</code></td>
+<td data-label="Meaning">no-go: a failure is blocked (a first deploy, a regression against the baseline, or an expired override)</td>
 </tr>
 <tr>
-<td><code>2</code></td>
-<td>the gate could not decide (the tool errors above, plus a missing or malformed <code>--baseline</code> or a <code>--record</code> file it could not write); a platform hook fails open on it</td>
+<td data-label="Exit code"><code>2</code></td>
+<td data-label="Meaning">the gate could not decide (the tool errors above, plus a missing or malformed <code>--baseline</code> or a <code>--record</code> file it could not write); a platform hook fails open on it</td>
 </tr>
 </tbody>
 </table></div>

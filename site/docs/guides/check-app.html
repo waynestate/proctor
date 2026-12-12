@@ -8,10 +8,10 @@
 <meta name="description" content="The checks that read an app&#039;s own files for an end-of-life Node line, an end-of-life MySQL or MariaDB image, direct Oracle calls, Oracle SQL built from PHP values, env() outside config, identity headers read directly, a committed APP_KEY, a committed APP_DEBUG, a php.ini or .htaccess that turns display errors on, a .htaccess or server config that turns on directory listing, a Content-Security-Policy that lets scripts run inline, a missing or open robots.txt, secret-looking VITE_ variables, debug files in public/, server files not pinned to LF line endings, a developer script missing its twin and chmod 777.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/proctor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="check-app.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -61,20 +61,20 @@
 </thead>
 <tbody>
 <tr>
-<td>Active</td>
-<td>pass, naming the active end date</td>
+<td data-label="State">Active</td>
+<td data-label="Result">pass, naming the active end date</td>
 </tr>
 <tr>
-<td>Security only</td>
-<td>warning, naming the security end date and the days left</td>
+<td data-label="State">Security only</td>
+<td data-label="Result">warning, naming the security end date and the days left</td>
 </tr>
 <tr>
-<td>End of life</td>
-<td>fail, naming the security end date</td>
+<td data-label="State">End of life</td>
+<td data-label="Result">fail, naming the security end date</td>
 </tr>
 <tr>
-<td>Past the security end date plus the grace window</td>
-<td>fail as <code>eol_grace_expired</code></td>
+<td data-label="State">Past the security end date plus the grace window</td>
+<td data-label="Result">fail as <code>eol_<wbr>grace_<wbr>expired</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -91,16 +91,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>node-eol</code></td>
-<td><code>proctor/node-eol</code></td>
+<td data-label="Check"><code>node-eol</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>node-eol</code></td>
 </tr>
 <tr>
-<td><code>node-eol</code></td>
-<td><code>proctor/node-eol/engines</code></td>
+<td data-label="Check"><code>node-eol</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>node-eol/<wbr>engines</code></td>
 </tr>
 <tr>
-<td><code>node-eol</code></td>
-<td><code>proctor/node-eol/odd-major</code></td>
+<td data-label="Check"><code>node-eol</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>node-eol/<wbr>odd-major</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -120,20 +120,20 @@
 </thead>
 <tbody>
 <tr>
-<td>Active</td>
-<td>silent</td>
+<td data-label="State">Active</td>
+<td data-label="Result">silent</td>
 </tr>
 <tr>
-<td>Security only</td>
-<td>warning, naming the security end date and the days left</td>
+<td data-label="State">Security only</td>
+<td data-label="Result">warning, naming the security end date and the days left</td>
 </tr>
 <tr>
-<td>End of life</td>
-<td>warning, naming the security end date</td>
+<td data-label="State">End of life</td>
+<td data-label="Result">warning, naming the security end date</td>
 </tr>
 <tr>
-<td>Past the security end date plus the grace window</td>
-<td>warning as <code>eol_grace_expired</code></td>
+<td data-label="State">Past the security end date plus the grace window</td>
+<td data-label="Result">warning as <code>eol_<wbr>grace_<wbr>expired</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -149,8 +149,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mysql-eol</code></td>
-<td><code>proctor/mysql-eol</code></td>
+<td data-label="Check"><code>mysql-eol</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>mysql-eol</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -167,12 +167,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mysql-minimum</code></td>
-<td><code>proctor/mysql-minimum</code></td>
+<td data-label="Check"><code>mysql-minimum</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>mysql-minimum</code></td>
 </tr>
 <tr>
-<td><code>mysql-minimum</code></td>
-<td><code>proctor/mysql-minimum/below</code></td>
+<td data-label="Check"><code>mysql-minimum</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>mysql-minimum/<wbr>below</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -191,12 +191,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>env-outside-config</code></td>
-<td><code>proctor/env-outside-config</code></td>
+<td data-label="Check"><code>env-outside-config</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>env-outside-config</code></td>
 </tr>
 <tr>
-<td><code>env-outside-config</code></td>
-<td><code>proctor/env-outside-config/suppressed</code></td>
+<td data-label="Check"><code>env-outside-config</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>env-outside-config/<wbr>suppressed</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -216,8 +216,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>raw-identity-header</code></td>
-<td><code>proctor/raw-identity-header</code></td>
+<td data-label="Check"><code>raw-identity-header</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>raw-identity-header</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -241,8 +241,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>raw-oci</code></td>
-<td><code>proctor/raw-oci</code></td>
+<td data-label="Check"><code>raw-oci</code></td>
+<td data-label="Rule id"><code>proctor/raw-oci</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -267,8 +267,8 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>oracle-sql-interpolation</code></td>
-<td><code>proctor/oracle-sql-interpolation</code></td>
+<td data-label="Check"><code>oracle-sql-interpolation</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>oracle-sql-interpolation</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -289,8 +289,8 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>oracle-credentials-literal</code></td>
-<td><code>proctor/oracle-credentials-literal</code></td>
+<td data-label="Check"><code>oracle-credentials-literal</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>oracle-credentials-literal</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -305,16 +305,16 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>proctor/app-key/committed-env</code></td>
-<td>A real env file is committed: <code>.env</code>, <code>.env.production</code>, or any <code>.env.*</code> that is not an example or a test file.</td>
+<td data-label="Rule id"><code>proctor/<wbr>app-key/<wbr>committed-env</code></td>
+<td data-label="Warns when">A real env file is committed: <code>.env</code>, <code>.env.production</code>, or any <code>.env.*</code> that is not an example or a test file.</td>
 </tr>
 <tr>
-<td><code>proctor/app-key/committed-key</code></td>
-<td>A committed env file, examples included, sets <code>APP_KEY</code> or <code>APP_PREVIOUS_KEYS</code> to a real key (<code>base64:</code> and 16 or 32 bytes), or <code>config/app.php</code> carries one as a literal. The key is never printed.</td>
+<td data-label="Rule id"><code>proctor/<wbr>app-key/<wbr>committed-key</code></td>
+<td data-label="Warns when">A committed env file, examples included, sets <code>APP_KEY</code> or <code>APP_<wbr>PREVIOUS_<wbr>KEYS</code> to a real key (<code>base64:</code> and 16 or 32 bytes), or <code>config/app.php</code> carries one as a literal. The key is never printed.</td>
 </tr>
 <tr>
-<td><code>proctor/app-key/cookie-sessions</code></td>
-<td><code>SESSION_DRIVER=cookie</code> in a committed env file, or a <code>cookie</code> default in <code>config/session.php</code>: every session is sealed with the APP_KEY, so a leaked key opens all of them.</td>
+<td data-label="Rule id"><code>proctor/<wbr>app-key/<wbr>cookie-sessions</code></td>
+<td data-label="Warns when"><code>SESSION_<wbr>DRIVER=cookie</code> in a committed env file, or a <code>cookie</code> default in <code>config/<wbr>session.<wbr>php</code>: every session is sealed with the APP_KEY, so a leaked key opens all of them.</td>
 </tr>
 </tbody>
 </table></div>
@@ -329,20 +329,20 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>app-key</code></td>
-<td><code>proctor/app-key</code></td>
+<td data-label="Check"><code>app-key</code></td>
+<td data-label="Rule id"><code>proctor/app-key</code></td>
 </tr>
 <tr>
-<td><code>app-key</code></td>
-<td><code>proctor/app-key/committed-env</code></td>
+<td data-label="Check"><code>app-key</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>app-key/<wbr>committed-env</code></td>
 </tr>
 <tr>
-<td><code>app-key</code></td>
-<td><code>proctor/app-key/committed-key</code></td>
+<td data-label="Check"><code>app-key</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>app-key/<wbr>committed-key</code></td>
 </tr>
 <tr>
-<td><code>app-key</code></td>
-<td><code>proctor/app-key/cookie-sessions</code></td>
+<td data-label="Check"><code>app-key</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>app-key/<wbr>cookie-sessions</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -359,12 +359,12 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>app-debug</code></td>
-<td><code>proctor/app-debug</code></td>
+<td data-label="Check"><code>app-debug</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>app-debug</code></td>
 </tr>
 <tr>
-<td><code>app-debug</code></td>
-<td><code>proctor/app-debug/enabled</code></td>
+<td data-label="Check"><code>app-debug</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>app-debug/<wbr>enabled</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -381,12 +381,12 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>app-env</code></td>
-<td><code>proctor/app-env</code></td>
+<td data-label="Check"><code>app-env</code></td>
+<td data-label="Rule id"><code>proctor/app-env</code></td>
 </tr>
 <tr>
-<td><code>app-env</code></td>
-<td><code>proctor/app-env/not-production</code></td>
+<td data-label="Check"><code>app-env</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>app-env/<wbr>not-production</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -403,12 +403,12 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>fake-driver</code></td>
-<td><code>proctor/fake-driver</code></td>
+<td data-label="Check"><code>fake-driver</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>fake-driver</code></td>
 </tr>
 <tr>
-<td><code>fake-driver</code></td>
-<td><code>proctor/fake-driver/enabled</code></td>
+<td data-label="Check"><code>fake-driver</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>fake-driver/<wbr>enabled</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -426,16 +426,16 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>display-errors</code></td>
-<td><code>proctor/display-errors</code></td>
+<td data-label="Check"><code>display-errors</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>display-errors</code></td>
 </tr>
 <tr>
-<td><code>display-errors</code></td>
-<td><code>proctor/display-errors/on</code></td>
+<td data-label="Check"><code>display-errors</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>display-errors/<wbr>on</code></td>
 </tr>
 <tr>
-<td><code>display-errors</code></td>
-<td><code>proctor/display-errors/log-off</code></td>
+<td data-label="Check"><code>display-errors</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>display-errors/<wbr>log-off</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -453,12 +453,12 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>directory-listing</code></td>
-<td><code>proctor/directory-listing</code></td>
+<td data-label="Check"><code>directory-listing</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>directory-listing</code></td>
 </tr>
 <tr>
-<td><code>directory-listing</code></td>
-<td><code>proctor/directory-listing/indexes</code></td>
+<td data-label="Check"><code>directory-listing</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>directory-listing/<wbr>indexes</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -476,12 +476,12 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 </thead>
 <tbody>
 <tr>
-<td><code>csp-unsafe-inline</code></td>
-<td><code>proctor/csp-unsafe-inline</code></td>
+<td data-label="Check"><code>csp-unsafe-inline</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>csp-unsafe-inline</code></td>
 </tr>
 <tr>
-<td><code>csp-unsafe-inline</code></td>
-<td><code>proctor/csp-unsafe-inline/script-src</code></td>
+<td data-label="Check"><code>csp-unsafe-inline</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>csp-unsafe-inline/<wbr>script-src</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -511,16 +511,16 @@ Allow: /
 </thead>
 <tbody>
 <tr>
-<td><code>robots-txt</code></td>
-<td><code>proctor/robots-txt</code></td>
+<td data-label="Check"><code>robots-txt</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>robots-txt</code></td>
 </tr>
 <tr>
-<td><code>robots-txt</code></td>
-<td><code>proctor/robots-txt/missing</code></td>
+<td data-label="Check"><code>robots-txt</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>robots-txt/<wbr>missing</code></td>
 </tr>
 <tr>
-<td><code>robots-txt</code></td>
-<td><code>proctor/robots-txt/allows-all</code></td>
+<td data-label="Check"><code>robots-txt</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>robots-txt/<wbr>allows-all</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -543,16 +543,16 @@ Allow: /
 </thead>
 <tbody>
 <tr>
-<td><code>vite-secrets</code></td>
-<td><code>proctor/vite-secrets</code></td>
+<td data-label="Check"><code>vite-secrets</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>vite-secrets</code></td>
 </tr>
 <tr>
-<td><code>vite-secrets</code></td>
-<td><code>proctor/vite-secrets/env-file</code></td>
+<td data-label="Check"><code>vite-secrets</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>vite-secrets/<wbr>env-file</code></td>
 </tr>
 <tr>
-<td><code>vite-secrets</code></td>
-<td><code>proctor/vite-secrets/source</code></td>
+<td data-label="Check"><code>vite-secrets</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>vite-secrets/<wbr>source</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -569,12 +569,12 @@ Allow: /
 </thead>
 <tbody>
 <tr>
-<td><code>entrypoint-migrate</code></td>
-<td><code>proctor/entrypoint-migrate</code></td>
+<td data-label="Check"><code>entrypoint-migrate</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>entrypoint-migrate</code></td>
 </tr>
 <tr>
-<td><code>entrypoint-migrate</code></td>
-<td><code>proctor/entrypoint-migrate/runs</code></td>
+<td data-label="Check"><code>entrypoint-migrate</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>entrypoint-migrate/<wbr>runs</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -590,8 +590,8 @@ Allow: /
 </thead>
 <tbody>
 <tr>
-<td><code>image-php</code></td>
-<td><code>proctor/image-php</code></td>
+<td data-label="Check"><code>image-php</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>image-php</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -611,16 +611,16 @@ Allow: /
 </thead>
 <tbody>
 <tr>
-<td><code>served-folder</code></td>
-<td><code>proctor/served-folder</code></td>
+<td data-label="Check"><code>served-folder</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>served-folder</code></td>
 </tr>
 <tr>
-<td><code>served-folder</code></td>
-<td><code>proctor/served-folder/debug-file</code></td>
+<td data-label="Check"><code>served-folder</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>served-folder/<wbr>debug-file</code></td>
 </tr>
 <tr>
-<td><code>served-folder</code></td>
-<td><code>proctor/served-folder/phpinfo</code></td>
+<td data-label="Check"><code>served-folder</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>served-folder/<wbr>phpinfo</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -638,12 +638,12 @@ Allow: /
 </thead>
 <tbody>
 <tr>
-<td><code>crlf-deploy-script</code></td>
-<td><code>proctor/crlf-deploy-script</code></td>
+<td data-label="Check"><code>crlf-deploy-script</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>crlf-deploy-script</code></td>
 </tr>
 <tr>
-<td><code>crlf-deploy-script</code></td>
-<td><code>proctor/crlf-deploy-script/no-gitattributes</code></td>
+<td data-label="Check"><code>crlf-deploy-script</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>crlf-deploy-script/<wbr>no-gitattributes</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -681,16 +681,16 @@ git commit -m &quot;Pin shell scripts, server config and Dockerfiles to LF&quot;
 </thead>
 <tbody>
 <tr>
-<td><code>gitattributes-eol</code></td>
-<td><code>proctor/gitattributes-eol</code></td>
+<td data-label="Check"><code>gitattributes-eol</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>gitattributes-eol</code></td>
 </tr>
 <tr>
-<td><code>gitattributes-eol</code></td>
-<td><code>proctor/gitattributes-eol/not-pinned</code></td>
+<td data-label="Check"><code>gitattributes-eol</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>gitattributes-eol/<wbr>not-pinned</code></td>
 </tr>
 <tr>
-<td><code>gitattributes-eol</code></td>
-<td><code>proctor/gitattributes-eol/crlf</code></td>
+<td data-label="Check"><code>gitattributes-eol</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>gitattributes-eol/<wbr>crlf</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -714,24 +714,24 @@ git commit -m &quot;Pin shell scripts, server config and Dockerfiles to LF&quot;
 </thead>
 <tbody>
 <tr>
-<td><code>script-pair</code></td>
-<td><code>proctor/script-pair</code></td>
+<td data-label="Check"><code>script-pair</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>script-pair</code></td>
 </tr>
 <tr>
-<td><code>script-pair</code></td>
-<td><code>proctor/script-pair/missing-ps1</code></td>
+<td data-label="Check"><code>script-pair</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>script-pair/<wbr>missing-ps1</code></td>
 </tr>
 <tr>
-<td><code>script-pair</code></td>
-<td><code>proctor/script-pair/missing-sh</code></td>
+<td data-label="Check"><code>script-pair</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>script-pair/<wbr>missing-sh</code></td>
 </tr>
 <tr>
-<td><code>script-pair</code></td>
-<td><code>proctor/script-pair/squire-owned</code></td>
+<td data-label="Check"><code>script-pair</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>script-pair/<wbr>squire-owned</code></td>
 </tr>
 <tr>
-<td><code>script-pair</code></td>
-<td><code>proctor/script-pair/single-os</code></td>
+<td data-label="Check"><code>script-pair</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>script-pair/<wbr>single-os</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -748,8 +748,8 @@ git commit -m &quot;Pin shell scripts, server config and Dockerfiles to LF&quot;
 </thead>
 <tbody>
 <tr>
-<td><code>case-clash</code></td>
-<td><code>proctor/case-clash</code></td>
+<td data-label="Check"><code>case-clash</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>case-clash</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -770,8 +770,8 @@ git commit -m &quot;Pin shell scripts, server config and Dockerfiles to LF&quot;
 </thead>
 <tbody>
 <tr>
-<td><code>world-writable</code></td>
-<td><code>proctor/world-writable</code></td>
+<td data-label="Check"><code>world-writable</code></td>
+<td data-label="Rule id"><code>proctor/<wbr>world-writable</code></td>
 </tr>
 </tbody>
 </table></div>

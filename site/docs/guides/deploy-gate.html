@@ -8,10 +8,10 @@
 <meta name="description" content="How proctor gate decides go or no-go for a deploy: the deploy-time checks, the ratchet against a baseline, overrides, the record file and the exit codes.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/proctor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="deploy-gate.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -74,34 +74,34 @@
 </thead>
 <tbody>
 <tr>
-<td><code>blocked</code> (<code>new-app</code>)</td>
-<td>there is no baseline</td>
-<td>no-go</td>
+<td data-label="Outcome"><code>blocked</code> (<code>new-app</code>)</td>
+<td data-label="When">there is no baseline</td>
+<td data-label="Effect">no-go</td>
 </tr>
 <tr>
-<td><code>blocked</code> (<code>regression</code>)</td>
-<td>the baseline passed that rule</td>
-<td>no-go</td>
+<td data-label="Outcome"><code>blocked</code> (<code>regression</code>)</td>
+<td data-label="When">the baseline passed that rule</td>
+<td data-label="Effect">no-go</td>
 </tr>
 <tr>
-<td><code>blocked</code> (<code>expired-override</code>)</td>
-<td>an override in policy-overrides.json has expired, for any check</td>
-<td>no-go, whatever the baseline says</td>
+<td data-label="Outcome"><code>blocked</code> (<code>expired-override</code>)</td>
+<td data-label="When">an override in policy-overrides.json has expired, for any check</td>
+<td data-label="Effect">no-go, whatever the baseline says</td>
 </tr>
 <tr>
-<td><code>held</code></td>
-<td>the baseline failed the same rule id too</td>
-<td>go: the ratchet lets an existing violation through, so the owners of an EOL app can still ship the fix</td>
+<td data-label="Outcome"><code>held</code></td>
+<td data-label="When">the baseline failed the same rule id too</td>
+<td data-label="Effect">go: the ratchet lets an existing violation through, so the owners of an EOL app can still ship the fix</td>
 </tr>
 <tr>
-<td><code>waived</code></td>
-<td>composer-audit could not get advisory data (<code>proctor/composer-audit/skipped</code> or <code>could-not-run</code>)</td>
-<td>go: missing advisory data only warns at deploy time</td>
+<td data-label="Outcome"><code>waived</code></td>
+<td data-label="When">composer-audit could not get advisory data (<code>proctor/<wbr>composer-audit/<wbr>skipped</code> or <code>could-not-run</code>)</td>
+<td data-label="Effect">go: missing advisory data only warns at deploy time</td>
 </tr>
 <tr>
-<td><code>staged</code></td>
-<td>the failure would block, but CREED's policy stages its check as <code>report</code> or <code>warn</code> today (the <code>gate</code> block, ADR-0006 item 4)</td>
-<td>go: logged as <code>STAGE</code>, and the JSON finding carries <code>stage</code> and the <code>reason</code> it would have blocked for</td>
+<td data-label="Outcome"><code>staged</code></td>
+<td data-label="When">the failure would block, but CREED's policy stages its check as <code>report</code> or <code>warn</code> today (the <code>gate</code> block, ADR-0006 item 4)</td>
+<td data-label="Effect">go: logged as <code>STAGE</code>, and the JSON finding carries <code>stage</code> and the <code>reason</code> it would have blocked for</td>
 </tr>
 </tbody>
 </table></div>
@@ -118,16 +118,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>0</code></td>
-<td>go: nothing blocked (held, waived and warnings allowed)</td>
+<td data-label="Exit code"><code>0</code></td>
+<td data-label="Meaning">go: nothing blocked (held, waived and warnings allowed)</td>
 </tr>
 <tr>
-<td><code>1</code></td>
-<td>no-go: at least one failure is blocked</td>
+<td data-label="Exit code"><code>1</code></td>
+<td data-label="Meaning">no-go: at least one failure is blocked</td>
 </tr>
 <tr>
-<td><code>2</code></td>
-<td>the gate could not decide (bad options, an unreadable policy, a malformed overrides file, a missing or malformed baseline, or a record file it could not write)</td>
+<td data-label="Exit code"><code>2</code></td>
+<td data-label="Meaning">the gate could not decide (bad options, an unreadable policy, a malformed overrides file, a missing or malformed baseline, or a record file it could not write)</td>
 </tr>
 </tbody>
 </table></div>

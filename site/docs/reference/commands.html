@@ -8,10 +8,10 @@
 <meta name="description" content="The PROCTOR commands and their options, starting with proctor check and the options every command accepts.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/proctor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="commands.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -52,12 +52,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>proctor check</code></td>
-<td>Measure a PHP app against the version policy.</td>
+<td data-label="Command"><code>proctor check</code></td>
+<td data-label="What it does">Measure a PHP app against the version policy.</td>
 </tr>
 <tr>
-<td><code>proctor gate</code></td>
-<td>Decide go or no-go for a deploy: the deploy-time checks, ratcheted against a baseline.</td>
+<td data-label="Command"><code>proctor gate</code></td>
+<td data-label="What it does">Decide go or no-go for a deploy: the deploy-time checks, ratcheted against a baseline.</td>
 </tr>
 </tbody>
 </table></div>
@@ -74,44 +74,44 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--path=VALUE</code></td>
-<td>Path to the application to check.</td>
-<td><code>.</code></td>
+<td data-label="Option"><code>--path=VALUE</code></td>
+<td data-label="Meaning">Path to the application to check.</td>
+<td data-label="Default"><code>.</code></td>
 </tr>
 <tr>
-<td><code>--format=VALUE</code></td>
-<td>Output format (text, json, codequality, sarif).</td>
-<td><code>text</code></td>
+<td data-label="Option"><code>--format=VALUE</code></td>
+<td data-label="Meaning">Output format (text, json, codequality, sarif).</td>
+<td data-label="Default"><code>text</code></td>
 </tr>
 <tr>
-<td><code>--record=VALUE</code></td>
-<td>Also write the JSON report (what --format=json prints) to this file (its folder is created), whatever --format says. A CI job keeps it as an artifact.</td>
-<td></td>
+<td data-label="Option"><code>--record=VALUE</code></td>
+<td data-label="Meaning">Also write the JSON report (what --format=json prints) to this file (its folder is created), whatever --format says. A CI job keeps it as an artifact.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--policy=VALUE</code></td>
-<td>Path to the CREED-format policy file. Without it, PROCTOR checks the PROCTOR_POLICY environment variable, then the app's vendor/waynestate/creed/policy/policy.json, then its own bundled copy. In CI this option is refused unless PROCTOR_ALLOW_OVERRIDES=1.</td>
-<td></td>
+<td data-label="Option"><code>--policy=VALUE</code></td>
+<td data-label="Meaning">Path to the CREED-format policy file. Without it, PROCTOR checks the PROCTOR_POLICY environment variable, then the app's vendor/waynestate/creed/policy/policy.json, then its own bundled copy. In CI this option is refused unless PROCTOR_ALLOW_OVERRIDES=1.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD). In CI this option is refused unless PROCTOR_ALLOW_OVERRIDES=1.</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD). In CI this option is refused unless PROCTOR_ALLOW_OVERRIDES=1.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--php-runtime=VALUE</code></td>
-<td>The PHP version that will serve the app (X.Y.Z), for the php-floor and unpatched checks.</td>
-<td></td>
+<td data-label="Option"><code>--php-runtime=VALUE</code></td>
+<td data-label="Meaning">The PHP version that will serve the app (X.Y.Z), for the php-floor and unpatched checks.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--timeout=VALUE</code></td>
-<td>Maximum seconds for composer audit before it is killed.</td>
-<td><code>300</code></td>
+<td data-label="Option"><code>--timeout=VALUE</code></td>
+<td data-label="Meaning">Maximum seconds for composer audit before it is killed.</td>
+<td data-label="Default"><code>300</code></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -128,49 +128,49 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--path=VALUE</code></td>
-<td>Path to the application to deploy.</td>
-<td><code>.</code></td>
+<td data-label="Option"><code>--path=VALUE</code></td>
+<td data-label="Meaning">Path to the application to deploy.</td>
+<td data-label="Default"><code>.</code></td>
 </tr>
 <tr>
-<td><code>--format=VALUE</code></td>
-<td>Output format (text, json).</td>
-<td><code>text</code></td>
+<td data-label="Option"><code>--format=VALUE</code></td>
+<td data-label="Meaning">Output format (text, json).</td>
+<td data-label="Default"><code>text</code></td>
 </tr>
 <tr>
-<td><code>--baseline=VALUE</code></td>
-<td>What the running deployment already fails: a PROCTOR JSON report (the file --record writes) or the running source directory. Without it every failure blocks, as for a first deploy.</td>
-<td></td>
+<td data-label="Option"><code>--baseline=VALUE</code></td>
+<td data-label="Meaning">What the running deployment already fails: a PROCTOR JSON report (the file --record writes) or the running source directory. Without it every failure blocks, as for a first deploy.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--record=VALUE</code></td>
-<td>Also write the JSON verdict to this file (its folder is created), whatever --format says. A later run can read it with --baseline.</td>
-<td></td>
+<td data-label="Option"><code>--record=VALUE</code></td>
+<td data-label="Meaning">Also write the JSON verdict to this file (its folder is created), whatever --format says. A later run can read it with --baseline.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--policy=VALUE</code></td>
-<td>Path to the CREED-format policy file. Without it, PROCTOR checks the PROCTOR_POLICY environment variable, then the app's vendor/waynestate/creed/policy/policy.json, then its own bundled copy. In CI this option is refused unless PROCTOR_ALLOW_OVERRIDES=1.</td>
-<td></td>
+<td data-label="Option"><code>--policy=VALUE</code></td>
+<td data-label="Meaning">Path to the CREED-format policy file. Without it, PROCTOR checks the PROCTOR_POLICY environment variable, then the app's vendor/waynestate/creed/policy/policy.json, then its own bundled copy. In CI this option is refused unless PROCTOR_ALLOW_OVERRIDES=1.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--today=VALUE</code></td>
-<td>Override today's date (YYYY-MM-DD). In CI this option is refused unless PROCTOR_ALLOW_OVERRIDES=1.</td>
-<td></td>
+<td data-label="Option"><code>--today=VALUE</code></td>
+<td data-label="Meaning">Override today's date (YYYY-MM-DD). In CI this option is refused unless PROCTOR_ALLOW_OVERRIDES=1.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--php-runtime=VALUE</code></td>
-<td>The PHP version that will serve the app (X.Y.Z), for the php-floor and unpatched checks.</td>
-<td></td>
+<td data-label="Option"><code>--php-runtime=VALUE</code></td>
+<td data-label="Meaning">The PHP version that will serve the app (X.Y.Z), for the php-floor and unpatched checks.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--timeout=VALUE</code></td>
-<td>Maximum seconds for composer audit before it is killed.</td>
-<td><code>60</code></td>
+<td data-label="Option"><code>--timeout=VALUE</code></td>
+<td data-label="Meaning">Maximum seconds for composer audit before it is killed.</td>
+<td data-label="Default"><code>60</code></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -185,39 +185,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>-h</code>, <code>--help</code></td>
-<td>Display help for the given command. When no command is given display help for the list command</td>
-<td></td>
+<td data-label="Option"><code>-h</code>, <code>--help</code></td>
+<td data-label="Meaning">Display help for the given command. When no command is given display help for the list command</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>-q</code>, <code>--quiet</code></td>
-<td>Only errors are displayed. All other output is suppressed</td>
-<td></td>
+<td data-label="Option"><code>-q</code>, <code>--quiet</code></td>
+<td data-label="Meaning">Only errors are displayed. All other output is suppressed</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td>`-v</td>
-<td>-vv</td>
-<td>-vvv<code>, </code>--verbose`</td>
+<td data-label="Option">`-v</td>
+<td data-label="Meaning">-vv</td>
+<td data-label="Default">-vvv<code>, </code>--verbose`</td>
 </tr>
 <tr>
-<td><code>-V</code>, <code>--version</code></td>
-<td>Display this application version</td>
-<td></td>
+<td data-label="Option"><code>-V</code>, <code>--version</code></td>
+<td data-label="Meaning">Display this application version</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--ansi</code></td>
-<td>Force (or disable --no-ansi) ANSI output</td>
-<td></td>
+<td data-label="Option"><code>--ansi</code></td>
+<td data-label="Meaning">Force (or disable --no-ansi) ANSI output</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--no-ansi</code></td>
-<td>Negate the &quot;--ansi&quot; option</td>
-<td></td>
+<td data-label="Option"><code>--no-ansi</code></td>
+<td data-label="Meaning">Negate the &quot;--ansi&quot; option</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>-n</code>, <code>--no-interaction</code></td>
-<td>Do not ask any interactive question</td>
-<td></td>
+<td data-label="Option"><code>-n</code>, <code>--no-interaction</code></td>
+<td data-label="Meaning">Do not ask any interactive question</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>

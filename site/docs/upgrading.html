@@ -8,10 +8,10 @@
 <meta name="description" content="How to upgrade PROCTOR to a newer release and note the changes that affect your runs.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/proctor.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/proctor.css?v=d59cf58505">
 <link rel="alternate" type="text/markdown" href="upgrading.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -255,9 +255,9 @@
 </thead>
 <tbody>
 <tr>
-<td><code>script-pair</code></td>
-<td><code>proctor/script-pair/missing-ps1</code>, <code>proctor/script-pair/missing-sh</code></td>
-<td>a <code>.sh</code> under the app's top-level <code>scripts/</code> (any depth, <code>vendor/</code>, <code>node_modules/</code> and <code>.git/</code> skipped) with no <code>.ps1</code> of the same name in the same folder, or a <code>.ps1</code> with no <code>.sh</code>; <code>deploy/</code>, <code>bin/</code> and other folders are not read</td>
+<td data-label="Check"><code>script-pair</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>script-pair/<wbr>missing-ps1</code>, <code>proctor/<wbr>script-pair/<wbr>missing-sh</code></td>
+<td data-label="What it warns on">a <code>.sh</code> under the app's top-level <code>scripts/</code> (any depth, <code>vendor/</code>, <code>node_modules/</code> and <code>.git/</code> skipped) with no <code>.ps1</code> of the same name in the same folder, or a <code>.ps1</code> with no <code>.sh</code>; <code>deploy/</code>, <code>bin/</code> and other folders are not read</td>
 </tr>
 </tbody>
 </table></div>
@@ -291,9 +291,9 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer-cooldown</code></td>
-<td><code>proctor/composer-cooldown/too-short</code></td>
-<td>composer.json sets a <code>config.policy.cooldown.period</code> shorter than the one the CREED policy names (<code>tools.composer.cooldown.period</code>, 3 days in the bundled policy), compared in hours; a period PROCTOR cannot read is not compared</td>
+<td data-label="Check"><code>composer-cooldown</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>composer-cooldown/<wbr>too-short</code></td>
+<td data-label="What it warns on">composer.json sets a <code>config.<wbr>policy.<wbr>cooldown.<wbr>period</code> shorter than the one the CREED policy names (<code>tools.<wbr>composer.<wbr>cooldown.<wbr>period</code>, 3 days in the bundled policy), compared in hours; a period PROCTOR cannot read is not compared</td>
 </tr>
 </tbody>
 </table></div>
@@ -329,14 +329,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer-cooldown</code></td>
-<td><code>proctor/composer-cooldown/missing</code>, <code>proctor/composer-cooldown/not-blocking</code></td>
-<td>composer.json sets no <code>config.policy.cooldown.period</code>, or sets <code>block</code> to <code>false</code></td>
+<td data-label="Check"><code>composer-cooldown</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>composer-cooldown/<wbr>missing</code>, <code>proctor/<wbr>composer-cooldown/<wbr>not-blocking</code></td>
+<td data-label="What it warns on">composer.json sets no <code>config.<wbr>policy.<wbr>cooldown.<wbr>period</code>, or sets <code>block</code> to <code>false</code></td>
 </tr>
 <tr>
-<td><code>lock-tracked</code></td>
-<td><code>proctor/lock-tracked</code></td>
-<td><code>composer.lock</code> is on disk but git does not track it (git-ignored included), which CI's own <code>composer install</code> would otherwise hide; outside a git repository it says nothing</td>
+<td data-label="Check"><code>lock-tracked</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>lock-tracked</code></td>
+<td data-label="What it warns on"><code>composer.lock</code> is on disk but git does not track it (git-ignored included), which CI's own <code>composer install</code> would otherwise hide; outside a git repository it says nothing</td>
 </tr>
 </tbody>
 </table></div>
@@ -429,9 +429,9 @@
 </thead>
 <tbody>
 <tr>
-<td><code>gitattributes-eol</code></td>
-<td><code>proctor/gitattributes-eol</code>, <code>proctor/gitattributes-eol/not-pinned</code>, <code>proctor/gitattributes-eol/crlf</code></td>
-<td><code>.gitattributes</code> does not pin the app's shell scripts, <code>*.conf</code> files and Dockerfiles to <code>eol=lf</code>, or a Dockerfile or <code>.conf</code> under <code>deploy/</code> or <code>.squire/</code> has Windows line endings</td>
+<td data-label="Check"><code>gitattributes-eol</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>gitattributes-eol</code>, <code>proctor/<wbr>gitattributes-eol/<wbr>not-pinned</code>, <code>proctor/<wbr>gitattributes-eol/<wbr>crlf</code></td>
+<td data-label="What it warns on"><code>.gitattributes</code> does not pin the app's shell scripts, <code>*.conf</code> files and Dockerfiles to <code>eol=lf</code>, or a Dockerfile or <code>.conf</code> under <code>deploy/</code> or <code>.squire/</code> has Windows line endings</td>
 </tr>
 </tbody>
 </table></div>
@@ -480,49 +480,49 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mysql-minimum</code></td>
-<td><code>proctor/mysql-minimum</code>, <code>proctor/mysql-minimum/below</code></td>
-<td>the app's MySQL or MariaDB image is below the minimum the policy records for its Laravel line</td>
+<td data-label="Check"><code>mysql-minimum</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>mysql-minimum</code>, <code>proctor/<wbr>mysql-minimum/<wbr>below</code></td>
+<td data-label="What it warns on">the app's MySQL or MariaDB image is below the minimum the policy records for its Laravel line</td>
 </tr>
 <tr>
-<td><code>entrypoint-migrate</code></td>
-<td><code>proctor/entrypoint-migrate</code>, <code>proctor/entrypoint-migrate/runs</code></td>
-<td>a container entrypoint runs <code>artisan migrate</code> at start</td>
+<td data-label="Check"><code>entrypoint-migrate</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>entrypoint-migrate</code>, <code>proctor/<wbr>entrypoint-migrate/<wbr>runs</code></td>
+<td data-label="What it warns on">a container entrypoint runs <code>artisan migrate</code> at start</td>
 </tr>
 <tr>
-<td><code>preflight-gates</code></td>
-<td><code>proctor/preflight-gates</code>, <code>proctor/preflight-gates/no-include</code>, <code>proctor/preflight-gates/allow-failure</code>, <code>proctor/preflight-gates/no-proctor-job</code></td>
-<td><code>.gitlab-ci.yml</code> includes no Preflight component, lets a Preflight gate fail, or runs no PROCTOR job</td>
+<td data-label="Check"><code>preflight-gates</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>preflight-gates</code>, <code>proctor/<wbr>preflight-gates/<wbr>no-include</code>, <code>proctor/<wbr>preflight-gates/<wbr>allow-failure</code>, <code>proctor/<wbr>preflight-gates/<wbr>no-proctor-job</code></td>
+<td data-label="What it warns on"><code>.gitlab-ci.yml</code> includes no Preflight component, lets a Preflight gate fail, or runs no PROCTOR job</td>
 </tr>
 <tr>
-<td><code>app-debug</code></td>
-<td><code>proctor/app-debug</code>, <code>proctor/app-debug/enabled</code></td>
-<td>a committed production env, deploy or CI file sets <code>APP_DEBUG</code> to true</td>
+<td data-label="Check"><code>app-debug</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>app-debug</code>, <code>proctor/<wbr>app-debug/<wbr>enabled</code></td>
+<td data-label="What it warns on">a committed production env, deploy or CI file sets <code>APP_DEBUG</code> to true</td>
 </tr>
 <tr>
-<td><code>display-errors</code></td>
-<td><code>proctor/display-errors</code>, <code>proctor/display-errors/on</code>, <code>proctor/display-errors/log-off</code></td>
-<td>a committed php.ini, .user.ini or .htaccess turns <code>display_errors</code> on or <code>log_errors</code> off</td>
+<td data-label="Check"><code>display-errors</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>display-errors</code>, <code>proctor/<wbr>display-errors/<wbr>on</code>, <code>proctor/<wbr>display-errors/<wbr>log-off</code></td>
+<td data-label="What it warns on">a committed php.ini, .user.ini or .htaccess turns <code>display_errors</code> on or <code>log_errors</code> off</td>
 </tr>
 <tr>
-<td><code>directory-listing</code></td>
-<td><code>proctor/directory-listing</code>, <code>proctor/directory-listing/indexes</code></td>
-<td>a committed .htaccess or server config turns on directory listing</td>
+<td data-label="Check"><code>directory-listing</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>directory-listing</code>, <code>proctor/<wbr>directory-listing/<wbr>indexes</code></td>
+<td data-label="What it warns on">a committed .htaccess or server config turns on directory listing</td>
 </tr>
 <tr>
-<td><code>csp-unsafe-inline</code></td>
-<td><code>proctor/csp-unsafe-inline</code>, <code>proctor/csp-unsafe-inline/script-src</code></td>
-<td>committed config lets scripts run inline (<code>'unsafe-inline'</code> in a script source)</td>
+<td data-label="Check"><code>csp-unsafe-inline</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>csp-unsafe-inline</code>, <code>proctor/<wbr>csp-unsafe-inline/<wbr>script-src</code></td>
+<td data-label="What it warns on">committed config lets scripts run inline (<code>'unsafe-inline'</code> in a script source)</td>
 </tr>
 <tr>
-<td><code>robots-txt</code></td>
-<td><code>proctor/robots-txt</code>, <code>proctor/robots-txt/missing</code>, <code>proctor/robots-txt/allows-all</code></td>
-<td>an app with a committed <code>public/index.php</code> commits no <code>public/robots.txt</code>, or one with neither <code>Disallow: /</code> nor <code>Allow: /</code> for <code>User-agent: *</code> (write <code>Allow: /</code> when crawling is wanted)</td>
+<td data-label="Check"><code>robots-txt</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>robots-txt</code>, <code>proctor/<wbr>robots-txt/<wbr>missing</code>, <code>proctor/<wbr>robots-txt/<wbr>allows-all</code></td>
+<td data-label="What it warns on">an app with a committed <code>public/<wbr>index.<wbr>php</code> commits no <code>public/<wbr>robots.<wbr>txt</code>, or one with neither <code>Disallow: /</code> nor <code>Allow: /</code> for <code>User-agent: *</code> (write <code>Allow: /</code> when crawling is wanted)</td>
 </tr>
 <tr>
-<td><code>vite-secrets</code></td>
-<td><code>proctor/vite-secrets</code>, <code>proctor/vite-secrets/env-file</code>, <code>proctor/vite-secrets/source</code></td>
-<td>a secret-looking <code>VITE_</code> variable, which Vite ships to the browser</td>
+<td data-label="Check"><code>vite-secrets</code></td>
+<td data-label="Rule ids"><code>proctor/<wbr>vite-secrets</code>, <code>proctor/<wbr>vite-secrets/<wbr>env-file</code>, <code>proctor/<wbr>vite-secrets/<wbr>source</code></td>
+<td data-label="What it warns on">a secret-looking <code>VITE_</code> variable, which Vite ships to the browser</td>
 </tr>
 </tbody>
 </table></div>
