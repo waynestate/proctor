@@ -60,7 +60,9 @@
             "@site:agent-ready-check",
             "@docs:check",
             "@composer audit"
-        ]
+        ],
+        "stack-parts": "@php ../advisor/bin/advisor stack-parts --write=README.md",
+        "stack-parts:check": "@php ../advisor/bin/advisor stack-parts --check=README.md"
     },
     "scripts-descriptions": {
         "ci": "Run every CI check: manifest, tests, style, static analysis, agent-ready files, docs site, audit",
@@ -70,7 +72,9 @@
         "site:agent-ready": "Rewrite the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitemap.xml in site/ (Squire's agent-ready kit).",
         "site:agent-ready-check": "Fail when the agent-ready files are stale, a page lacks its Markdown link, a prompt drifts from the docs, or the kit was edited here.",
         "site:versions": "Write the supported-versions table on the front page from the bundled CREED policy (src/Creed/policy.json).",
-        "site:versions-check": "Fail when the supported-versions table on the front page is stale against the bundled policy."
+        "site:versions-check": "Fail when the supported-versions table on the front page is stale against the bundled policy.",
+        "stack-parts": "Rewrite the parts table in README.md from ADVISOR's parts list. Needs ADVISOR cloned beside this repo (../advisor).",
+        "stack-parts:check": "Fail when the parts table in README.md no longer matches ADVISOR's parts list. Needs ../advisor; CI's stack-parts job installs it."
     },
     "bin": [
         "bin/proctor"
