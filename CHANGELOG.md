@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+## 1.1.0 (2026-12-12)
+
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
-Next release: 1.1.0 (a minor: new behavior, no verdict gets stricter).
 
 - Added: reasoned line markers (weld#2). `proctor-ignore <check-id>: <reason>` on a flagged line, or on the line directly above it, turns that finding into an info note with the same rule id, file and line, its message ending in `(allowed: <reason>)`: visible in every report format, never counted, never silent. Checks opt in one by one (`AllowsIgnoreMarker`) and allow warnings; a fail is allowed only when its check says so (none does), never one in `eol_grace_expired`. The reason is required, the check id must match exactly, and markers apply before overrides. `raw-oci` is the first check to opt in, so a framework-free app's one Oracle helper can say it is the app's Oracle layer on purpose.
 - Changed: `raw-oci` treats an unchanged Squire kit file as Squire's code, not the app's: a file listed in `.squire.json` whose content still has the sha256 recorded there (line endings normalized to LF) earns an info note `(allowed: an unchanged Squire kit file ...)` instead of a warning per call. That is Squire's deploy-time Oracle probe, `oracle-check.php`, on every app Squire set up. Edit the file and the hash stops matching, so its calls warn again. A Sourdough bake now passes with zero raw-oci warnings once its own helper carries the marker. The invigilator still reads the note on the desk; it just believes you when you sign it.
