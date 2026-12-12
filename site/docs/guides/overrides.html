@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overrides | PROCTOR docs</title>
-<meta name="description" content="How an app carries a policy-overrides.json file to waive a check&#039;s fail findings until an expiry date.">
+<meta name="description" content="How an app carries a policy-overrides.json file to waive a check&#039;s fail findings until an expiry date, and how a reasoned proctor-ignore marker allows a warning in place.">
 <meta name="docs-version" content="1.0.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
 <link rel="stylesheet" href="../../assets/docs.css">
@@ -109,6 +109,20 @@
 ]
 </code></pre>
 <p>Remove the ignore entry from composer.json when the override expires, so the approval and the silence end on the same date.</p>
+<h2 id="allowing-a-warning-in-place-proctor-ignore-markers">Allowing a warning in place: proctor-ignore <span class="docs-heading-tail"><span>markers</span><a class="docs-heading-link" aria-label="Link to this section" href="#allowing-a-warning-in-place-proctor-ignore-markers">#</a></span></h2>
+<p>An override is a dated exception for a fail. Some warnings are not exceptions at all: the code is that way on purpose and will stay that way, such as the one class that is the app's Oracle layer. For those, a check may accept a reasoned marker next to the code it flags. A comment on the flagged line, or on the line directly above it:</p>
+<pre tabindex="0"><code class="language-php">// proctor-ignore raw-oci: the app's one Oracle layer; values reach Oracle only as binds
+$connection = oci_connect($user, $password, $descriptor);
+</code></pre>
+<ul>
+<li>The marker is <code>proctor-ignore &lt;check-id&gt;: &lt;reason&gt;</code>, with the finding's exact check id. It may sit anywhere on the line, after any comment opener; a block comment's <code>*/</code> or an HTML comment's <code>--&gt;</code> at the end is not part of the reason.</li>
+<li>The reason is required. A marker with nothing after the colon allows nothing, and the warning stands.</li>
+<li>An allowed finding is never dropped. It becomes an info note with the same rule id, file and line, and its message ends in <code>(allowed: &lt;reason&gt;)</code>, in the text, JSON, SARIF and Code Quality reports alike. Info notes do not count toward the result.</li>
+<li>Only checks that opt in honor a marker, and they allow warnings. A fail is allowed only when its check says so in its own docs (none does today), and a fail whose state is EOL plus grace (<code>eol_grace_expired</code>) is never allowed, as with overrides.</li>
+<li>Markers apply before overrides, so a fail that an override turned into a warning is never then marked away.</li>
+<li>Checks that accept the marker today: <code>raw-oci</code> (see <a href="check-app.html#raw-oci">App checks</a>). <code>script-pair</code> keeps its own whole-file form, <code># proctor-ignore script-pair: &lt;reason&gt;</code> in a script's first 10 lines.</li>
+</ul>
+<p>Like an override, a marker is reviewed in the merge request that adds it; unlike one, it does not expire, because it describes the code rather than excusing it. Write the reason for the next reader, not for the proctor.</p>
 <h2 id="verify-the-date-window">Verify the date <span class="docs-heading-tail"><span>window</span><a class="docs-heading-link" aria-label="Link to this section" href="#verify-the-date-window">#</a></span></h2>
 <p>Use <code>--today=YYYY-MM-DD</code> to make the 14-day warning window deterministic. For example, an entry that expires on the same day as <code>--today</code> is still inside the window, because the expiry day counts. The same flag makes the maximum-duration boundary deterministic: an entry whose expiry lies exactly <code>override_max_days</code> days after <code>--today</code> still applies, and one day more fails with <code>proctor/overrides/too-long</code>.</p>
 <p>Run the check against the app path:</p>
@@ -162,7 +176,7 @@
     </main>
     <nav class="docs-pager" aria-label="Pages"><a class="docs-pager__link" href="../../docs/guides/check-wayneui.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">WayneUI checks</span></a><a class="docs-pager__link docs-pager__link--next" href="../../docs/guides/deploy-gate.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">Deploy gate</span></a></nav>
   </div>
-  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#how-overrides-work">How overrides work</a></li><li class="docs-toc__item"><a href="#someone-else-signs-the-note">Someone else signs the note</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#what-makes-an-approval-real">What makes an approval real</a></li><li class="docs-toc__item"><a href="#when-the-audit-cannot-run">When the audit cannot run</a></li><li class="docs-toc__item"><a href="#backing-an-audit-ignore-entry">Backing an audit ignore entry</a></li><li class="docs-toc__item"><a href="#verify-the-date-window">Verify the date window</a></li><li class="docs-toc__item"><a href="#rule-ids">Rule ids</a></li><li class="docs-toc__item"><a href="#related">Related</a></li></ul></nav>
+  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#how-overrides-work">How overrides work</a></li><li class="docs-toc__item"><a href="#someone-else-signs-the-note">Someone else signs the note</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#what-makes-an-approval-real">What makes an approval real</a></li><li class="docs-toc__item"><a href="#when-the-audit-cannot-run">When the audit cannot run</a></li><li class="docs-toc__item"><a href="#backing-an-audit-ignore-entry">Backing an audit ignore entry</a></li><li class="docs-toc__item"><a href="#allowing-a-warning-in-place-proctor-ignore-markers">Allowing a warning in place: proctor-ignore markers</a></li><li class="docs-toc__item"><a href="#verify-the-date-window">Verify the date window</a></li><li class="docs-toc__item"><a href="#rule-ids">Rule ids</a></li><li class="docs-toc__item"><a href="#related">Related</a></li></ul></nav>
 </div>
 <footer class="docs-footer">
   <span>Documents PROCTOR <span data-docs-version>1.0.0</span></span>

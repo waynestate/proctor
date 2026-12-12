@@ -1,6 +1,6 @@
 ---
 title: "Overrides | PROCTOR docs"
-description: "How an app carries a policy-overrides.json file to waive a check's fail findings until an expiry date."
+description: "How an app carries a policy-overrides.json file to waive a check's fail findings until an expiry date, and how a reasoned proctor-ignore marker allows a warning in place."
 url: https://proctor.apps.wayne.edu/docs/guides/overrides.html
 llms: https://proctor.apps.wayne.edu/llms.txt
 generator: Squire agent-ready
@@ -96,6 +96,24 @@ An entry needs a `check`, a `reason`, an `expires` date and an `approved_by`; a 
 ```
 
 Remove the ignore entry from composer.json when the override expires, so the approval and the silence end on the same date.
+
+## Allowing a warning in place: proctor-ignore markers [#](https://proctor.apps.wayne.edu/docs/guides/overrides.html#allowing-a-warning-in-place-proctor-ignore-markers)
+
+An override is a dated exception for a fail. Some warnings are not exceptions at all: the code is that way on purpose and will stay that way, such as the one class that is the app's Oracle layer. For those, a check may accept a reasoned marker next to the code it flags. A comment on the flagged line, or on the line directly above it:
+
+```php
+// proctor-ignore raw-oci: the app's one Oracle layer; values reach Oracle only as binds
+$connection = oci_connect($user, $password, $descriptor);
+```
+
+- The marker is `proctor-ignore <check-id>: <reason>`, with the finding's exact check id. It may sit anywhere on the line, after any comment opener; a block comment's `*/` or an HTML comment's `-->` at the end is not part of the reason.
+- The reason is required. A marker with nothing after the colon allows nothing, and the warning stands.
+- An allowed finding is never dropped. It becomes an info note with the same rule id, file and line, and its message ends in `(allowed: <reason>)`, in the text, JSON, SARIF and Code Quality reports alike. Info notes do not count toward the result.
+- Only checks that opt in honor a marker, and they allow warnings. A fail is allowed only when its check says so in its own docs (none does today), and a fail whose state is EOL plus grace (`eol_grace_expired`) is never allowed, as with overrides.
+- Markers apply before overrides, so a fail that an override turned into a warning is never then marked away.
+- Checks that accept the marker today: `raw-oci` (see [App checks](https://proctor.apps.wayne.edu/docs/guides/check-app.html#raw-oci)). `script-pair` keeps its own whole-file form, `# proctor-ignore script-pair: <reason>` in a script's first 10 lines.
+
+Like an override, a marker is reviewed in the merge request that adds it; unlike one, it does not expire, because it describes the code rather than excusing it. Write the reason for the next reader, not for the proctor.
 
 ## Verify the date window [#](https://proctor.apps.wayne.edu/docs/guides/overrides.html#verify-the-date-window)
 

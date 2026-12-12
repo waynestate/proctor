@@ -36,7 +36,7 @@ Every page below is Markdown. The HTML pages send the same Markdown to a client 
 - [Deploy gate | PROCTOR docs](https://proctor.apps.wayne.edu/docs/guides/deploy-gate.md): How proctor gate decides go or no-go for a deploy: the deploy-time checks, the ratchet against a baseline, overrides, the record file and the exit codes.
 - [Formats | PROCTOR docs](https://proctor.apps.wayne.edu/docs/guides/formats.md): The four output formats PROCTOR writes: text, json, codequality and sarif.
 - [GitHub code scanning | PROCTOR docs](https://proctor.apps.wayne.edu/docs/guides/github-code-scanning.md): How the sarif format feeds GitHub code scanning on the GitHub mirror through the official upload action.
-- [Overrides | PROCTOR docs](https://proctor.apps.wayne.edu/docs/guides/overrides.md): How an app carries a policy-overrides.json file to waive a check's fail findings until an expiry date.
+- [Overrides | PROCTOR docs](https://proctor.apps.wayne.edu/docs/guides/overrides.md): How an app carries a policy-overrides.json file to waive a check's fail findings until an expiry date, and how a reasoned proctor-ignore marker allows a warning in place.
 - [Policy | PROCTOR docs](https://proctor.apps.wayne.edu/docs/guides/policy.md): How PROCTOR finds the CREED-format policy file it grades with, from --policy through the bundled copy.
 - [Quick start | PROCTOR docs](https://proctor.apps.wayne.edu/docs/guides/quick-start.md): Run PROCTOR against an app and read its pass, warning, info or fail report.
 - [Overview | PROCTOR docs](https://proctor.apps.wayne.edu/docs/index.md): A framework-free PHP CLI that measures a PHP app against the WSU version policy.

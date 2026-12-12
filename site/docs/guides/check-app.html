@@ -227,6 +227,11 @@
 <p>PHP is read on the syntax tree with names resolved, so an <code>oci_parse</code> in a comment or a log string, and a method call named <code>oci_parse</code> (<code>$db-&gt;oci_parse()</code>), are not flagged. Flagged calls: <code>oci_connect</code>, <code>oci_pconnect</code>, <code>oci_new_connect</code>, <code>ocilogon</code>, <code>ociplogon</code>, <code>ocinlogon</code>, <code>oci_parse</code> and <code>ociparse</code>, matched case-insensitively after namespace fallback to the global function, and <code>new PDO(...)</code> / <code>new \PDO(...)</code> whose first argument is a string literal starting with <code>oci:</code>. A file that does not parse is skipped here; the portability check reports it.</p>
 <p>Blade templates (<code>*.blade.php</code>) are skipped: no Oracle calls belong in a template.</p>
 <p>Fix by moving the read into a TELLER named query.</p>
+<p>Two allowances turn a call into an info note whose message ends in <code>(allowed: &lt;reason&gt;)</code>: visible in every report, not counted.</p>
+<ul>
+<li>The app's own word: <code>// proctor-ignore raw-oci: &lt;reason&gt;</code> on the call's line or the line directly above it, for code that is the app's Oracle layer on purpose (for example a framework-free app's one Oracle helper, where every value is a bind). The reason is required. How markers work: <a href="overrides.html#allowing-a-warning-in-place-proctor-ignore-markers">Overrides</a>.</li>
+<li>Squire's kit: a file listed in the <code>files</code> object of the app's <code>.squire.json</code> whose content still has the sha256 recorded there (line endings normalized to LF, as Squire hashes), such as Squire's deploy-time Oracle probe <code>oracle-check.php</code>. That file is the stack's code, not the app's. Once the app edits it, the hash no longer matches and the call warns like any other.</li>
+</ul>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
 <tr>

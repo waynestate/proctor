@@ -130,6 +130,11 @@ Blade templates (`*.blade.php`) are skipped: no Oracle calls belong in a templat
 
 Fix by moving the read into a TELLER named query.
 
+Two allowances turn a call into an info note whose message ends in `(allowed: <reason>)`: visible in every report, not counted.
+
+- The app's own word: `// proctor-ignore raw-oci: <reason>` on the call's line or the line directly above it, for code that is the app's Oracle layer on purpose (for example a framework-free app's one Oracle helper, where every value is a bind). The reason is required. How markers work: [Overrides](https://proctor.apps.wayne.edu/docs/guides/overrides.html#allowing-a-warning-in-place-proctor-ignore-markers).
+- Squire's kit: a file listed in the `files` object of the app's `.squire.json` whose content still has the sha256 recorded there (line endings normalized to LF, as Squire hashes), such as Squire's deploy-time Oracle probe `oracle-check.php`. That file is the stack's code, not the app's. Once the app edits it, the hash no longer matches and the call warns like any other.
+
 | Check | Rule id |
 | --- | --- |
 | `raw-oci` | `proctor/raw-oci` |
