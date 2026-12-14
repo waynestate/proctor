@@ -79,7 +79,7 @@ vendor/bin/proctor check [--path=.] [--format=text|json|codequality|sarif] [--re
 
 Ask for a go or no-go before a deploy, against the verdict recorded last time:
 
-```
+```sh
 vendor/bin/proctor gate --baseline=storage/proctor-gate.json --record=storage/proctor-gate.json
 ```
 

@@ -27,7 +27,8 @@
         "phpstan/phpstan": "^2.1",
         "waynestate/pinstripe": "^0.4",
         "league/commonmark": "^2.10",
-        "waynestate/advisor": "^1.0"
+        "waynestate/advisor": "^1.0",
+        "phiki/phiki": "^2.2"
     },
     "suggest": {
         "waynestate/advisor": "ADVISOR module: lets your coding agent read proctor_rules and proctor_check, read-only."

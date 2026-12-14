@@ -31,7 +31,7 @@ Without `--policy`, PROCTOR resolves the policy in this order (first match wins)
 
 An app that installs CREED gets its policy automatically:
 
-```
+```sh
 composer require waynestate/creed --dev
 ```
 

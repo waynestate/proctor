@@ -16,7 +16,7 @@ PROCTOR: Policy Rules Of Code, Tested On Release. It is the proctor your compose
 
 Add PROCTOR to the app as a dev dependency:
 
-```
+```sh
 composer require waynestate/proctor --dev
 ```
 

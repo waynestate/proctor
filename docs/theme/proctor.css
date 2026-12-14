@@ -463,6 +463,8 @@ body {
 /* What you type: the front page's install command, an ink slab with cream
    type. Lines keep their shape, so a long one scrolls instead of wrapping. */
 .docs-article pre {
+  /* The slab is dark in either theme, so its syntax colors are the dark set. */
+  color-scheme: dark;
   margin: 1.1rem 0 1.4rem;
   padding: 1rem 1.15rem 1.1rem;
   font-size: 0.875rem;

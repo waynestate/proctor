@@ -9,7 +9,7 @@ Pencils up. Five minutes, one command, a mark sheet: install PROCTOR, run the fi
 
 1. Add PROCTOR to the app as a dev dependency.
 
-   ```
+   ```sh
    composer require waynestate/proctor --dev
    ```
 
@@ -17,7 +17,7 @@ Pencils up. Five minutes, one command, a mark sheet: install PROCTOR, run the fi
 
 2. Run the first check.
 
-   ```
+   ```sh
    vendor/bin/proctor check
    ```
 
@@ -31,7 +31,7 @@ Pencils up. Five minutes, one command, a mark sheet: install PROCTOR, run the fi
 
 4. Make the run deterministic.
 
-   ```
+   ```sh
    vendor/bin/proctor check --today=2026-01-01 --php-runtime=8.4.0
    ```
 
@@ -39,7 +39,7 @@ Pencils up. Five minutes, one command, a mark sheet: install PROCTOR, run the fi
 
 5. Emit a machine-readable mark sheet (optional).
 
-   ```
+   ```sh
    vendor/bin/proctor check --format=json
    ```
 
@@ -47,7 +47,7 @@ Pencils up. Five minutes, one command, a mark sheet: install PROCTOR, run the fi
 
 6. Name the policy explicitly (optional).
 
-   ```
+   ```sh
    vendor/bin/proctor check --policy=policy.json
    ```
 
