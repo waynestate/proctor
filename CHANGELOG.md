@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
+- Changed: PROCTOR's own CI jobs, the phar build scripts and the documented Docker commands use `composer:2.11.3` pinned by its multi-arch list digest (was `composer:2.11.1`).
 
 ## 1.1.0 (2026-12-12)
 
