@@ -8,8 +8,8 @@
 <meta name="description" content="The checks that read composer.json and composer.lock, from unbounded constraints and the committed lock to audit results and the Composer version on PATH.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=2022358e79">
 <link rel="alternate" type="text/markdown" href="check-composer.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -177,11 +177,11 @@
 <li>A period shorter than the one the CREED policy names (<code>tools.composer.cooldown.period</code>, 3 days in the bundled policy), compared in hours; a period PROCTOR cannot read is not compared (<code>proctor/composer-cooldown/too-short</code>).</li>
 </ul>
 <p>Warning only, never a fail, so an app that passes today keeps passing. Fix by adding the cooldown Sourdough's shapes use, exempting the stack's own packages:</p>
-<pre tabindex="0"><code class="language-json">&quot;config&quot;: {
-    &quot;policy&quot;: {
-        &quot;cooldown&quot;: {
-            &quot;period&quot;: &quot;3 days&quot;,
-            &quot;ignore&quot;: [&quot;waynestate/*&quot;]
+<pre tabindex="0"><code class="language-json"><span class="hl-string">&quot;config&quot;</span>: {
+    <span class="hl-property">&quot;policy&quot;</span>: {
+        <span class="hl-property">&quot;cooldown&quot;</span>: {
+            <span class="hl-property">&quot;period&quot;</span>: <span class="hl-string">&quot;3 days&quot;</span>,
+            <span class="hl-property">&quot;ignore&quot;</span>: [<span class="hl-string">&quot;waynestate/*&quot;</span>]
         }
     }
 }

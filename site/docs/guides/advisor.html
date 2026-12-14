@@ -8,8 +8,8 @@
 <meta name="description" content="Install the ADVISOR module so a coding agent can ask PROCTOR which rules exist and which are in the deploy gate, and run PROCTOR&#039;s file checks on an app folder in-process, with the two read-only tools proctor_rules and proctor_check.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=2022358e79">
 <link rel="alternate" type="text/markdown" href="advisor.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -48,12 +48,12 @@ Both answers come from PROCTOR's own classes. Next, see <a href="checks-overview
 <a href="deploy-gate.html">Deploy gate</a> for the deploy-time rule set.</p>
 <h2 id="install-advisor">Install <span class="docs-heading-tail"><span>ADVISOR</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-advisor">#</a></span></h2>
 <p>In the app, install ADVISOR as a dev dependency:</p>
-<pre tabindex="0"><code class="language-bash">composer require --dev waynestate/advisor
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> require <span class="hl-attribute">--dev</span> waynestate/advisor
 </code></pre>
 <p>Then add one line to the app's <code>modules.json</code> (or point <code>ADVISOR_MODULES_FILE</code> at a file that holds it):</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;modules&quot;: [
-        &quot;Waynestate\\Proctor\\Advisor\\ProctorModule&quot;
+    <span class="hl-property">&quot;modules&quot;</span>: [
+        <span class="hl-string">&quot;Waynestate</span><span class="hl-constant">\\</span><span class="hl-string">Proctor</span><span class="hl-constant">\\</span><span class="hl-string">Advisor</span><span class="hl-constant">\\</span><span class="hl-string">ProctorModule&quot;</span>
     ]
 }
 </code></pre>
@@ -77,10 +77,10 @@ returns <code>proctor_version</code> and <code>rules</code>, one entry per check
 </ul>
 <p>One rule, as it comes back:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;id&quot;: &quot;lock-committed&quot;,
-    &quot;rule_id&quot;: &quot;proctor/lock-committed&quot;,
-    &quot;in_gate&quot;: true,
-    &quot;docs&quot;: &quot;https://proctor.apps.wayne.edu/docs/guides/check-composer.html#lock-committed&quot;
+    <span class="hl-property">&quot;id&quot;</span>: <span class="hl-string">&quot;lock-committed&quot;</span>,
+    <span class="hl-property">&quot;rule_id&quot;</span>: <span class="hl-string">&quot;proctor/lock-committed&quot;</span>,
+    <span class="hl-property">&quot;in_gate&quot;</span>: <span class="hl-constant">true</span>,
+    <span class="hl-property">&quot;docs&quot;</span>: <span class="hl-string">&quot;https://proctor.apps.wayne.edu/docs/guides/check-composer.html#lock-committed&quot;</span>
 }
 </code></pre>
 <h3 id="proctor-check"><span class="docs-heading-tail"><span>proctor_check</span><a class="docs-heading-link" aria-label="Link to this section" href="#proctor-check">#</a></span></h3>

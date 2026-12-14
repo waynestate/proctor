@@ -8,8 +8,8 @@
 <meta name="description" content="Install PROCTOR as a Composer dev dependency so the command is available as vendor/bin/proctor.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/proctor.css?v=d59cf58505">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/proctor.css?v=2022358e79">
 <link rel="alternate" type="text/markdown" href="install.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -61,10 +61,10 @@ the phar is the one-file alternative.</p>
 Replace <code>&lt;release&gt;</code> with the base URL of the release's asset links (the
 release page lists both files).</p>
 <p>Linux / macOS (sh), one line:</p>
-<pre tabindex="0"><code class="language-sh">curl -fsSL -o proctor.phar &quot;&lt;release&gt;/proctor.phar&quot; -o proctor.phar.sha256 &quot;&lt;release&gt;/proctor.phar.sha256&quot; &amp;&amp; sha256sum -c proctor.phar.sha256 &amp;&amp; php proctor.phar --version
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">curl</span> <span class="hl-attribute">-fsSL -o</span> proctor.phar <span class="hl-string">&quot;&lt;release&gt;/proctor.phar&quot;</span> <span class="hl-attribute">-o</span> proctor.phar.sha256 <span class="hl-string">&quot;&lt;release&gt;/proctor.phar.sha256&quot;</span> &amp;&amp; <span class="hl-function">sha256sum</span> <span class="hl-attribute">-c</span> proctor.phar.sha256 &amp;&amp; <span class="hl-function">php</span> proctor.phar <span class="hl-attribute">--version</span>
 </code></pre>
 <p>Windows (PowerShell), one line, no bash needed:</p>
-<pre tabindex="0"><code class="language-powershell">Invoke-WebRequest &quot;&lt;release&gt;/proctor.phar&quot; -OutFile proctor.phar; Invoke-WebRequest &quot;&lt;release&gt;/proctor.phar.sha256&quot; -OutFile proctor.phar.sha256; if ((Get-FileHash proctor.phar -Algorithm SHA256).Hash -ne (Get-Content proctor.phar.sha256 -TotalCount 1).Trim().Split(' ')[0]) { throw &quot;sha256 mismatch&quot; }; php proctor.phar --version
+<pre tabindex="0"><code class="language-powershell"><span class="hl-function">Invoke-WebRequest</span> <span class="hl-string">&quot;&lt;release&gt;/proctor.phar&quot;</span> -OutFile proctor.phar; <span class="hl-function">Invoke-WebRequest</span> <span class="hl-string">&quot;&lt;release&gt;/proctor.phar.sha256&quot;</span> -OutFile proctor.phar.sha256; <span class="hl-keyword">if</span> ((<span class="hl-function">Get-FileHash</span> proctor.phar -Algorithm SHA256).Hash -ne (<span class="hl-function">Get-Content</span> proctor.phar.sha256 -TotalCount <span class="hl-constant">1</span>).Trim().Split(<span class="hl-string">' '</span>)[0]) { <span class="hl-keyword">throw</span> <span class="hl-string">&quot;sha256 mismatch&quot;</span> }; php proctor.phar --version
 </code></pre>
 <p>For a commit between tags, or a release whose job did not attach the files,
 build it from a checkout with the script for your OS (both need Docker, and no PHP or Composer on the
@@ -72,15 +72,15 @@ host): <code>.\scripts\build-phar.ps1</code> on Windows, <code>scripts/build-pha
 Linux / macOS. Each script writes <code>build/proctor.phar</code> and verifies it by
 printing PROCTOR's version.</p>
 <h2 id="install-1"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-1">#</a></span></h2>
-<pre tabindex="0"><code>composer require waynestate/proctor --dev
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/proctor <span class="hl-attribute">--dev</span>
 </code></pre>
 <p>The command is then <code>vendor/bin/proctor</code>. Add CREED next to it, so PROCTOR marks against the newest published policy instead of the copy it bundles:</p>
-<pre tabindex="0"><code>composer require waynestate/creed --dev
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/creed <span class="hl-attribute">--dev</span>
 </code></pre>
 <p>Already in a <a rel="noopener" href="https://sourdough.apps.wayne.edu/">Sourdough</a> app or <a rel="noopener" href="https://weld.apps.wayne.edu/">WELD</a>? Both are there, and <code>composer proctor</code> runs the check.</p>
 <h2 id="verify"><span class="docs-heading-tail"><span>Verify</span><a class="docs-heading-link" aria-label="Link to this section" href="#verify">#</a></span></h2>
 <p>Run the check against the app:</p>
-<pre tabindex="0"><code>vendor/bin/proctor check
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 <p>Expected: the text report. A header line with the tool and the versions of the external tools used (composer), a line naming the policy in use (origin, path, refresh date), one line per finding, one line per override, then a RESULT line. Exit codes: 0 for pass (warnings allowed), 1 for one or more failures, 2 for a tool error. A proctor that prints a mark sheet is a proctor that is on duty.</p>
 <h2 id="update-notice">Update <span class="docs-heading-tail"><span>notice</span><a class="docs-heading-link" aria-label="Link to this section" href="#update-notice">#</a></span></h2>

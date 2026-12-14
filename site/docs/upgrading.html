@@ -8,8 +8,8 @@
 <meta name="description" content="How to upgrade PROCTOR to a newer release and note the changes that affect your runs.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/proctor.css?v=d59cf58505">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/proctor.css?v=2022358e79">
 <link rel="alternate" type="text/markdown" href="upgrading.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -199,8 +199,8 @@
 </li>
 <li>
 <p>If <code>mysql56-ci</code> warns, include Preflight's <code>mysql56-migrate</code> component (Preflight 0.6.0 or later). The job runs <code>php artisan migrate</code> against a real MySQL 5.6.51 on an <code>amd64</code> runner:</p>
-<pre tabindex="0"><code class="language-yaml">include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/mysql56-migrate@30dd7094089931015ec8754fb321e17659749f05 # 0.6.0
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">include</span>:
+  - <span class="hl-property">component</span>: $CI_SERVER_FQDN/enterprise-apps/preflight/mysql56-migrate@30dd7094089931015ec8754fb321e17659749f05 <span class="hl-comment"># 0.6.0</span>
 </code></pre>
 </li>
 <li>
@@ -357,7 +357,7 @@
 </li>
 <li>
 <p>Re-run the check and read any new warning:</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 <ul>
 <li><code>composer-cooldown/missing</code>: add <code>&quot;policy&quot;: {&quot;cooldown&quot;: {&quot;period&quot;: &quot;3 days&quot;, &quot;ignore&quot;: [&quot;waynestate/*&quot;]}}</code> under <code>config</code> in composer.json (the period CREED's policy names, and what every Sourdough shape sets). It needs Composer 2.11 or later to take effect.</li>
@@ -451,7 +451,7 @@
 </li>
 <li>
 <p>Re-run the check and read any <code>gitattributes-eol</code> warning; it names the lines to add to <code>.gitattributes</code>, then run <code>git add --renormalize .</code> and commit (see <a href="guides/check-app.html#gitattributes-eol">App checks</a>):</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 </li>
 <li>
@@ -543,7 +543,7 @@
 </li>
 <li>
 <p>Re-run the check and read the new warnings; each one names the file and line to fix, and the <a href="guides/check-app.html">App checks</a>, <a href="guides/check-ci.html">CI checks</a> and <a href="reference/rule-ids.html">Rule ids</a> pages say how:</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 </li>
 </ol>
@@ -576,7 +576,7 @@
 </li>
 <li>
 <p>Re-run the check in CI and read any <code>overrides</code> finding first (it blocks the deploy), then <code>dev-only-packages</code> and <code>case-clash</code>:</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 </li>
 </ol>
@@ -607,7 +607,7 @@
 </li>
 <li>
 <p>Re-run the check in CI and read any <code>crlf-deploy-script</code> finding first, then the <code>mysql-eol</code> warnings:</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 </li>
 </ol>
@@ -632,7 +632,7 @@
 </li>
 <li>
 <p>Re-run the check in CI and read any <code>node-eol</code> finding first:</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 </li>
 </ol>
@@ -663,7 +663,7 @@
 </li>
 <li>
 <p>Re-run the check in CI and read any <code>Refused:</code> message first:</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 </li>
 <li>
@@ -697,12 +697,12 @@
 </li>
 <li>
 <p>Apply it with the install command from the README:</p>
-<pre tabindex="0"><code class="language-bash">composer require waynestate/proctor --dev
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> require waynestate/proctor <span class="hl-attribute">--dev</span>
 </code></pre>
 </li>
 <li>
 <p>Re-run the check, and read any <code>not audited:</code> failure first:</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 </li>
 </ol>
@@ -734,12 +734,12 @@
 </li>
 <li>
 <p>Apply it with the install command from the README:</p>
-<pre tabindex="0"><code class="language-bash">composer require waynestate/proctor --dev
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> require waynestate/proctor <span class="hl-attribute">--dev</span>
 </code></pre>
 </li>
 <li>
 <p>Re-run the check so the new checks take part:</p>
-<pre tabindex="0"><code class="language-bash">vendor/bin/proctor check
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 </li>
 </ol>
@@ -757,7 +757,7 @@
 </li>
 </ul>
 <p>The other released versions (0.1.0 through 0.3.1) record no break in the changelog; they add checks and fixes, and the upgrade command is the same for every move:</p>
-<pre tabindex="0"><code class="language-bash">composer require waynestate/proctor --dev
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> require waynestate/proctor <span class="hl-attribute">--dev</span>
 </code></pre>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>
 <ul>

@@ -8,8 +8,8 @@
 <meta name="description" content="The checks that read an app&#039;s own files for an end-of-life Node line, an end-of-life MySQL or MariaDB image, direct Oracle calls, Oracle SQL built from PHP values, env() outside config, identity headers read directly, a committed APP_KEY, a committed APP_DEBUG, a php.ini or .htaccess that turns display errors on, a .htaccess or server config that turns on directory listing, a Content-Security-Policy that lets scripts run inline, a missing or open robots.txt, secret-looking VITE_ variables, debug files in public/, server files not pinned to LF line endings, a developer script missing its twin and chmod 777.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=2022358e79">
 <link rel="alternate" type="text/markdown" href="check-app.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -252,10 +252,10 @@
 <p>PHP is read on the syntax tree with names resolved, so an interpolated string in a comment or a log line is not flagged. Flagged calls: <code>oci_parse</code> and <code>ociparse</code>, matched case-insensitively after namespace fallback to the global function, whose second argument is built SQL, and, on apps whose composer.json requires <code>yajra/laravel-oci8</code> (what makes the DB facade talk to Oracle), <code>DB::select</code>, <code>DB::selectOne</code>, <code>DB::statement</code>, <code>DB::unprepared</code>, <code>DB::insert</code>, <code>DB::update</code> and <code>DB::delete</code> (the class as written <code>DB</code> or resolving to <code>Illuminate\Support\Facades\DB</code>) whose first argument is built SQL. A variable, a call result, <code>sprintf</code>, a nowdoc or a heredoc without interpolation is not flagged: the check cannot tell where the text came from. A file that does not parse is skipped here; the portability check reports it.</p>
 <p>Blade templates (<code>*.blade.php</code>) are skipped: no SQL belongs in a template.</p>
 <p>Fix by binding the values instead:</p>
-<pre tabindex="0"><code class="language-php">$stmt = oci_parse($conn, 'SELECT NAME FROM PEOPLE_V WHERE ID = :id');
-oci_bind_by_name($stmt, ':id', $id);
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$stmt</span> = <span class="hl-function">oci_parse</span>(<span class="hl-variable">$conn</span>, <span class="hl-string">'</span><span class="hl-keyword">SELECT NAME FROM</span><span class="hl-string"> PEOPLE_V </span><span class="hl-keyword">WHERE</span><span class="hl-string"> ID </span>=<span class="hl-string"> :id'</span>);
+<span class="hl-function">oci_bind_by_name</span>(<span class="hl-variable">$stmt</span>, <span class="hl-string">':id'</span>, <span class="hl-variable">$id</span>);
 
-DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term]);
+<span class="hl-type">DB</span>::<span class="hl-function">select</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT NAME FROM</span><span class="hl-string"> PEOPLE_V </span><span class="hl-keyword">WHERE</span><span class="hl-string"> TERM </span>=<span class="hl-string"> :term'</span>, [<span class="hl-string">'term'</span> =&gt; <span class="hl-variable">$term</span>]);
 </code></pre>
 <p>or move the read into a TELLER named query. One warning per call, each naming the call, the file and the line.</p>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
@@ -277,7 +277,7 @@ DB::select('SELECT NAME FROM PEOPLE_V WHERE TERM = :term', ['term' =&gt; $term])
 <p>It runs on every app and scans every committed file except <code>vendor/</code>, <code>node_modules/</code>, <code>storage/</code>, <code>tests/</code> and <code>.git/</code> at any depth.</p>
 <p>Flagged: a wallet by name (<code>cwallet.sso</code>, <code>ewallet.p12</code> or <code>ewallet.pem</code>), one warning per file; a <code>tnsnames.ora</code> or <code>sqlnet.ora</code> with a <code>PASSWORD =</code> line, one warning per file on that line; an <code>oci_connect</code>, <code>oci_pconnect</code> or <code>oci_new_connect</code> call (case-insensitive, after namespace fallback to the global function) whose second argument is a non-empty string literal; and any plain string literal in a <code>*.php</code> file in the user/password@host:port/service connect string form. A password from <code>env()</code> or <code>getenv()</code>, a variable, a constant or a method call, an empty string, a one-argument <code>oci_connect</code>, a method call named like the OCI function and a plain path such as <code>docs/readme.md</code> are not flagged. Blade templates (<code>*.blade.php</code>) are skipped, and a file that does not parse is skipped here; the portability check reports it.</p>
 <p>Fix by removing the credential from git, rotating it, and reading it from the environment through TELLER:</p>
-<pre tabindex="0"><code class="language-php">$conn = oci_connect('report_ro', getenv('TELLER_PASSWORD'), $dsn);
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$conn</span> = <span class="hl-function">oci_connect</span>(<span class="hl-string">'report_ro'</span>, <span class="hl-function">getenv</span>(<span class="hl-string">'TELLER_PASSWORD'</span>), <span class="hl-variable">$dsn</span>);
 </code></pre>
 <p>One warning per finding, sorted by file and then line. The message names the file, the line and the call, never the password.</p>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
@@ -669,8 +669,8 @@ Allow: /
 Dockerfile text eol=lf
 *.Dockerfile text eol=lf
 </code></pre>
-<pre tabindex="0"><code class="language-bash">git add --renormalize .
-git commit -m &quot;Pin shell scripts, server config and Dockerfiles to LF&quot;
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">git</span> add <span class="hl-attribute">--renormalize</span> .
+<span class="hl-function">git</span> commit <span class="hl-attribute">-m</span> <span class="hl-string">&quot;Pin shell scripts, server config and Dockerfiles to LF&quot;</span>
 </code></pre>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
 <thead>

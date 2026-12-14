@@ -194,7 +194,7 @@ When the lookup cannot run (no composer on PATH, offline, or no parsable version
 
 Some symptoms were bugs, fixed in a release. Check your version first:
 
-```
+```sh
 composer show waynestate/proctor
 ```
 

@@ -39,13 +39,13 @@ For a commit between tags, or a release whose job did not attach the files, buil
 
 ## Install [#](https://proctor.apps.wayne.edu/docs/install.html#install-1)
 
-```
+```sh
 composer require waynestate/proctor --dev
 ```
 
 The command is then `vendor/bin/proctor`. Add CREED next to it, so PROCTOR marks against the newest published policy instead of the copy it bundles:
 
-```
+```sh
 composer require waynestate/creed --dev
 ```
 
@@ -55,7 +55,7 @@ Already in a [Sourdough](https://sourdough.apps.wayne.edu/) app or [WELD](https:
 
 Run the check against the app:
 
-```
+```sh
 vendor/bin/proctor check
 ```
 

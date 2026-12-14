@@ -8,8 +8,8 @@
 <meta name="description" content="A framework-free PHP CLI that measures a PHP app against the WSU version policy.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/proctor.css?v=d59cf58505">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/proctor.css?v=2022358e79">
 <link rel="alternate" type="text/markdown" href="index.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -46,7 +46,7 @@
 <aside class="docs-callout docs-callout--note" role="note"><p class="docs-callout__label">Note</p><p><strong>Not to be confused with:</strong> code style is Pinstripe, CI is Preflight. PROCTOR grades an app against CREED's rules.</p></aside>
 <h2 id="install-and-first-run">Install and first <span class="docs-heading-tail"><span>run</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-and-first-run">#</a></span></h2>
 <p>Add PROCTOR to the app as a dev dependency:</p>
-<pre tabindex="0"><code>composer require waynestate/proctor --dev
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/proctor <span class="hl-attribute">--dev</span>
 </code></pre>
 <p>The command is then <code>vendor/bin/proctor</code>. Run it against the app:</p>
 <pre tabindex="0"><code>vendor/bin/proctor check [--path=.] [--format=text|json|codequality|sarif] [--record=&lt;file&gt;] [--policy=&lt;file&gt;] [--today=YYYY-MM-DD] [--php-runtime=X.Y.Z] [--timeout=300]

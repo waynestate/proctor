@@ -8,8 +8,8 @@
 <meta name="description" content="The PROCTOR commands and their options, starting with proctor check and the options every command accepts.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=2022358e79">
 <link rel="alternate" type="text/markdown" href="commands.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -236,7 +236,7 @@
 <li><code>--timeout</code>: seconds <code>composer audit</code> may run before it is killed (default 300). <code>proctor gate</code> defaults to 60.</li>
 </ul>
 <p>Ask for a go or no-go before a deploy, against the verdict recorded last time:</p>
-<pre tabindex="0"><code>vendor/bin/proctor gate --baseline=storage/proctor-gate.json --record=storage/proctor-gate.json
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/proctor</span> gate <span class="hl-attribute">--baseline=storage/proctor-gate.json --record=storage/proctor-gate.json</span>
 </code></pre>
 <ul>
 <li><code>--baseline</code>: what the running deployment already fails: a PROCTOR JSON report or the running source directory. Without it every failure blocks, as for a first deploy.</li>

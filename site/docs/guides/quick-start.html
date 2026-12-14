@@ -8,8 +8,8 @@
 <meta name="description" content="Run PROCTOR against an app and read its pass, warning, info or fail report.">
 <meta name="docs-version" content="1.1.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/proctor.css?v=d59cf58505">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/proctor.css?v=2022358e79">
 <link rel="alternate" type="text/markdown" href="quick-start.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -45,13 +45,13 @@
 <ol>
 <li>
 <p>Add PROCTOR to the app as a dev dependency.</p>
-<pre tabindex="0"><code>composer require waynestate/proctor --dev
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/proctor <span class="hl-attribute">--dev</span>
 </code></pre>
 <p>Expected: Composer installs it, and the command is then <code>vendor/bin/proctor</code>.</p>
 </li>
 <li>
 <p>Run the first check.</p>
-<pre tabindex="0"><code>vendor/bin/proctor check
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/proctor</span> check
 </code></pre>
 <p>Expected: the text report. A header line with the tool and the composer version, a line naming the policy in use, one line per finding written in words, then a RESULT line. Exit 0 when nothing failed (warnings allowed), 1 when something did.</p>
 <p><img src="../readme/report.svg" alt="Nine real lines from PROCTOR's text report, one per check, each written in words" /></p>
@@ -62,19 +62,19 @@
 </li>
 <li>
 <p>Make the run deterministic.</p>
-<pre tabindex="0"><code>vendor/bin/proctor check --today=2026-01-01 --php-runtime=8.4.0
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/proctor</span> check <span class="hl-attribute">--today=2026-01-01 --php-runtime=8.4.0</span>
 </code></pre>
 <p>Expected: the same marks on every run. <code>--today</code> overrides today's date so runs are deterministic, and <code>--php-runtime</code> tells <code>php-floor</code> and <code>unpatched</code> the PHP version that will serve the app. CI should pass the deploy image's PHP, not the runner's.</p>
 </li>
 <li>
 <p>Emit a machine-readable mark sheet (optional).</p>
-<pre tabindex="0"><code>vendor/bin/proctor check --format=json
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/proctor</span> check <span class="hl-attribute">--format=json</span>
 </code></pre>
 <p>Use <code>--format=codequality</code> for GitLab's Code Quality JSON, or <code>--format=sarif</code> for a SARIF 2.1.0 log that GitHub code scanning can read.</p>
 </li>
 <li>
 <p>Name the policy explicitly (optional).</p>
-<pre tabindex="0"><code>vendor/bin/proctor check --policy=policy.json
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">vendor/bin/proctor</span> check <span class="hl-attribute">--policy=policy.json</span>
 </code></pre>
 <p>Without <code>--policy</code>, PROCTOR resolves the policy in this order: the <code>PROCTOR_POLICY</code> environment variable, the app's <code>vendor/waynestate/creed/policy/policy.json</code>, then the copy bundled with PROCTOR.</p>
 <p>Steps 4 and 6 are for your own machine. In CI, <code>--policy</code> and <code>--today</code> are refused (exit 2) unless a trusted job sets <code>PROCTOR_ALLOW_OVERRIDES=1</code>, so an app cannot grade itself against a policy or a date it picks: leave them out of the pipeline, and PROCTOR reads CREED's policy from <code>vendor/</code> on its own.</p>
