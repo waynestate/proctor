@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "refreshed_on": "2026-12-07",
+    "refreshed_on": "2026-12-14",
     "components": {
         "php": {
             "versions": {
@@ -90,8 +90,8 @@
                 "12": {
                     "active_until": "2026-08-13",
                     "security_until": "2027-02-24",
-                    "latest_patch": "12.75.0",
-                    "latest_patch_checked": "2026-12-07",
+                    "latest_patch": "12.77.0",
+                    "latest_patch_checked": "2026-12-14",
                     "requires": {
                         "php": {
                             "min": "8.2",
@@ -104,12 +104,12 @@
                 "13": {
                     "active_until": "2027-09-30",
                     "security_until": "2028-03-17",
-                    "latest_patch": "13.45.0",
-                    "latest_patch_checked": "2026-12-07",
+                    "latest_patch": "13.46.0",
+                    "latest_patch_checked": "2026-12-14",
                     "requires": {
                         "php": {
                             "min": "8.3",
-                            "max": "8.5"
+                            "max": "8.6"
                         },
                         "mysql": "5.7",
                         "mariadb": "10.3"
@@ -170,20 +170,20 @@
                 "22": {
                     "active_until": "2025-10-21",
                     "security_until": "2027-04-30",
-                    "latest_patch": "22.23.5",
-                    "latest_patch_checked": "2026-11-16"
+                    "latest_patch": "22.24.0",
+                    "latest_patch_checked": "2026-12-14"
                 },
                 "24": {
                     "active_until": "2026-10-20",
                     "security_until": "2028-04-30",
-                    "latest_patch": "24.23.0",
-                    "latest_patch_checked": "2026-12-01"
+                    "latest_patch": "24.24.0",
+                    "latest_patch_checked": "2026-12-14"
                 },
                 "26": {
                     "active_until": "2027-10-20",
                     "security_until": "2029-04-30",
-                    "latest_patch": "26.14.0",
-                    "latest_patch_checked": "2026-12-01"
+                    "latest_patch": "26.15.0",
+                    "latest_patch_checked": "2026-12-14"
                 }
             }
         },
